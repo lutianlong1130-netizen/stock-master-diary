@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #FAF8F4;
+  --bg-elevated: #FFFFFF;
+  --bg-subtle: #F3EFE7;
+  --bg-glass: rgba(250, 248, 244, 0.86);
+  --surface-border: #E5DDD0;
+  --surface-border-strong: #D2C5AF;
+  --ink: #122031;
+  --ink-navy: #0F243E;
+  --ink-muted: #5C6B7A;
+  --gold: #B5852A;
+  --gold-soft: #F6EFE0;
+  --gold-border: #DFC996;
+  --bull: #0D7A5F;
+  --bull-soft: #E7F5F0;
+  --bear: #B83227;
+  --bear-soft: #FCECEB;
+  --warn: #C27D1A;
+  --warn-soft: #FDF4E3;
+  --info: #235789;
+  --info-soft: #EAF1F8;
+  --shadow-card: 0 6px 24px -8px rgba(15, 36, 62, 0.08), 0 1px 2px rgba(15, 36, 62, 0.04);
+  --shadow-float: 0 18px 44px -10px rgba(15, 36, 62, 0.18);
+  --hero-bg: linear-gradient(135deg, #0F243E 0%, #163254 55%, #0D1E34 100%);
+}
+
+[data-theme="dark"] {
+  --bg: #070B12;
+  --bg-elevated: rgba(15, 23, 38, 0.84);
+  --bg-subtle: rgba(24, 35, 56, 0.72);
+  --bg-glass: rgba(9, 14, 24, 0.88);
+  --surface-border: rgba(148, 163, 184, 0.16);
+  --surface-border-strong: rgba(224, 180, 90, 0.36);
+  --ink: #F1F5F9;
+  --ink-navy: #F8FAFC;
+  --ink-muted: #A9B8CC;
+  --gold: #E0B45A;
+  --gold-soft: rgba(224, 180, 90, 0.12);
+  --gold-border: rgba(224, 180, 90, 0.32);
+  --bull: #10B981;
+  --bull-soft: rgba(16, 185, 129, 0.13);
+  --bear: #F43F5E;
+  --bear-soft: rgba(244, 63, 94, 0.13);
+  --warn: #F59E0B;
+  --warn-soft: rgba(245, 158, 11, 0.14);
+  --info: #38BDF8;
+  --info-soft: rgba(56, 189, 248, 0.13);
+  --shadow-card: 0 10px 32px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --shadow-float: 0 24px 60px -12px rgba(0, 0, 0, 0.85);
+  --hero-bg: linear-gradient(135deg, #0D1628 0%, #12223C 55%, #09101E 100%);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(181, 133, 42, 0.08), transparent 36%),
+    radial-gradient(circle at 90% 10%, rgba(35, 87, 137, 0.07), transparent 32%);
+}
+
+[data-theme="dark"] body {
+  background-image:
+    radial-gradient(circle at 15% -5%, rgba(224, 180, 90, 0.12), transparent 38%),
+    radial-gradient(circle at 88% 8%, rgba(56, 189, 248, 0.1), transparent 36%),
+    radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+}
+
+.font-serif-editorial {
+  font-family: 'Newsreader', Georgia, 'Songti SC', serif;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.editorial-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.glossary-term {
+  display: inline;
+  cursor: pointer;
+  border-bottom: 1.5px dotted var(--gold);
+  color: inherit;
+  font-weight: 600;
+  padding-bottom: 1px;
+  border-radius: 2px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.glossary-term:hover,
+.glossary-term:focus-visible {
+  background-color: var(--gold-soft);
+  color: var(--gold);
+  outline: none;
+}
+
+/* Custom sleek scrollbars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Range slider styling for Interactive Labs */
+input[type="range"].apex-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-border);
+  outline: none;
+}
+
+input[type="range"].apex-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 3px solid var(--bg-elevated);
+  box-shadow: 0 2px 10px rgba(181, 133, 42, 0.45);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].apex-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+/* Print optimization for on-demand PDF export */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #111827 !important;
+  }
+  .editorial-card {
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}

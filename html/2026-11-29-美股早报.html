@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<title>【2026-11-29 美股早报】美东休市/周末前瞻（最近交易日 2026-11-27）</title>
+<style>
+  @page {
+    size: A4;
+    margin: 12mm 12mm 13mm 12mm;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #FAF8F4;
+    color: #162231;
+    font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;
+    font-size: 9.5pt;
+    line-height: 1.54;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page-break { page-break-before: always; break-before: page; }
+  .avoid-break { break-inside: avoid; page-break-inside: avoid; }
+
+  .masthead {
+    background: #0F243E;
+    color: #FFFFFF;
+    border-radius: 10px;
+    padding: 15px 18px 13px 18px;
+    border-bottom: 4px solid #B5852A;
+    margin-bottom: 10px;
+  }
+  .mast-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 7.4pt;
+    letter-spacing: 0.6px;
+    color: #D8C496;
+    text-transform: uppercase;
+    white-space: nowrap;
+    margin-bottom: 5px;
+  }
+  .masthead h1 {
+    margin: 0 0 5px 0;
+    font-size: 14.8pt;
+    font-weight: 700;
+    line-height: 1.28;
+    color: #FFFFFF;
+  }
+  .mast-index {
+    font-size: 8.5pt;
+    color: #CFD8E3;
+    border-top: 1px solid rgba(255,255,255,0.16);
+    padding-top: 6px;
+    margin-top: 5px;
+  }
+  .regime-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #F6EFE0;
+    border: 1px solid #E3D2AA;
+    border-left: 4px solid #B5852A;
+    border-radius: 6px;
+    padding: 6px 12px;
+    margin-bottom: 10px;
+    font-size: 8.9pt;
+  }
+
+  .sec-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 10px 0 7px 0;
+    padding-bottom: 4px;
+    border-bottom: 2px solid #0F243E;
+  }
+  .sec-num {
+    background: #0F243E;
+    color: #FFFFFF;
+    font-family: Georgia, serif;
+    font-size: 8.8pt;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+  .sec-title h2 {
+    margin: 0;
+    font-size: 11.8pt;
+    color: #0F243E;
+  }
+  .sec-en {
+    margin-left: auto;
+    font-size: 7.8pt;
+    color: #B5852A;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+  }
+
+  .verdict-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+  .verdict-item {
+    background: #FFFFFF;
+    border: 1px solid #E2DACD;
+    border-radius: 7px;
+    padding: 7px 10px;
+    display: flex;
+    gap: 8px;
+    font-size: 8.8pt;
+  }
+  .v-num {
+    font-family: Georgia, serif;
+    font-size: 11.5pt;
+    font-weight: 700;
+    color: #B5852A;
+    line-height: 1.2;
+  }
+
+  .chart-wrap { margin: 7px 0 9px 0; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #FFFFFF;
+    border: 1px solid #E2DACD;
+    border-radius: 7px;
+    overflow: hidden;
+    font-size: 8.5pt;
+    margin-bottom: 9px;
+  }
+  th {
+    background: #0F243E;
+    color: #FFFFFF;
+    text-align: left;
+    padding: 5.5px 8px;
+    font-weight: 700;
+    font-size: 8.3pt;
+  }
+  td {
+    padding: 5px 8px;
+    border-bottom: 1px solid #EFEAE0;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #FBF9F5; }
+  .num { font-family: Georgia, 'Microsoft YaHei', serif; white-space: nowrap; }
+  .pos { color: #0D7A5F; font-weight: 700; }
+  .neg { color: #B83227; font-weight: 700; }
+  .warn { color: #C27D1A; font-weight: 700; }
+  .sub { font-size: 7.7pt; color: #5C6B7A; }
+  .neg-text { color: #8F251C; font-size: 8.2pt; }
+
+  .event-card {
+    background: #FFFFFF;
+    border: 1px solid #E2DACD;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 9px;
+  }
+  .event-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+  .event-tag {
+    background: #0F243E;
+    color: #E7D4A8;
+    font-size: 7.8pt;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .event-head h3 {
+    margin: 0;
+    font-size: 10.4pt;
+    color: #0F243E;
+  }
+  .event-fact {
+    margin: 4px 0 7px 0;
+    font-size: 8.8pt;
+    color: #162231;
+  }
+  .ls-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 7px;
+  }
+  .ls-box {
+    border-radius: 6px;
+    padding: 7px 9px;
+    font-size: 8.5pt;
+  }
+  .ls-box p { margin: 3px 0 0 0; }
+  .ls-box.bull {
+    background: #E7F5F0;
+    border-left: 3.5px solid #0D7A5F;
+  }
+  .ls-box.bear {
+    background: #FCECEB;
+    border-left: 3.5px solid #B83227;
+  }
+  .ls-title { font-weight: 700; font-size: 8.4pt; }
+  .ls-box.bull .ls-title { color: #0D7A5F; }
+  .ls-box.bear .ls-title { color: #B83227; }
+  .inst-bar {
+    background: #F4F1EA;
+    border-radius: 5px;
+    padding: 5px 9px;
+    font-size: 8.3pt;
+    color: #1E3A5F;
+  }
+
+  .pill {
+    display: inline-block;
+    padding: 1.5px 6px;
+    border-radius: 10px;
+    font-size: 7.5pt;
+    font-weight: 700;
+  }
+  .pill-green { background: #E7F5F0; color: #0D7A5F; }
+  .pill-amber { background: #FDF4E3; color: #C27D1A; }
+  .pill-blue { background: #EAF1F8; color: #235789; }
+  .pill-red { background: #FCECEB; color: #B83227; }
+
+  .tracks-box {
+    background: #FFFFFF;
+    border: 1px solid #E2DACD;
+    border-radius: 8px;
+    padding: 8px 11px;
+    margin-bottom: 9px;
+  }
+  .track-item {
+    font-size: 8.6pt;
+    padding: 3.5px 0;
+    border-bottom: 1px dashed #EAE3D7;
+  }
+  .track-item:last-child { border-bottom: none; }
+
+  .ws-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 9px;
+  }
+  .ws-card {
+    background: #FFFFFF;
+    border: 1px solid #E2DACD;
+    border-radius: 8px;
+    padding: 9px 11px;
+  }
+  .ws-card h3 {
+    margin: 0 0 6px 0;
+    font-size: 9.8pt;
+    padding-bottom: 4px;
+    border-bottom: 1.5px solid #E2DACD;
+  }
+  .ws-card.bull h3 { color: #0D7A5F; border-color: #0D7A5F; }
+  .ws-card.bear h3 { color: #B83227; border-color: #B83227; }
+  .ws-card ul { margin: 0; padding-left: 16px; font-size: 8.6pt; }
+  .ws-card li { margin-bottom: 4px; }
+  .ws-synthesis {
+    background: #0F243E;
+    color: #FFFFFF;
+    border-radius: 7px;
+    padding: 8px 12px;
+    font-size: 8.7pt;
+    margin-bottom: 9px;
+  }
+  .cat-card {
+    display: flex;
+    gap: 10px;
+    background: #FFFFFF;
+    border: 1px solid #E2DACD;
+    border-left: 3.5px solid #B5852A;
+    border-radius: 6px;
+    padding: 6px 10px;
+    margin-bottom: 6px;
+    font-size: 8.6pt;
+  }
+  .cat-time {
+    font-weight: 700;
+    color: #0F243E;
+    min-width: 96px;
+    white-space: nowrap;
+  }
+
+  .lesson-banner {
+    background: linear-gradient(135deg, #0F243E 0%, #1E3A5F 100%);
+    color: #FFFFFF;
+    border-radius: 8px;
+    padding: 11px 14px;
+    margin-bottom: 9px;
+  }
+  .lesson-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.2pt;
+    color: #E2CE9F;
+    margin-bottom: 4px;
+  }
+  .lesson-banner h3 {
+    margin: 0 0 6px 0;
+    font-size: 12pt;
+    color: #FFFFFF;
+  }
+  .prog-track {
+    background: rgba(255,255,255,0.2);
+    height: 6px;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .prog-fill { background: #B5852A; height: 100%; width: 3%; }
+  .lesson-steps { display: grid; grid-template-columns: 1fr; gap: 7px; margin-top: 7px; }
+  .step-box {
+    background: #FFFFFF;
+    border: 1px solid #E2DACD;
+    border-radius: 7px;
+    padding: 8px 11px;
+    font-size: 8.8pt;
+  }
+  .step-box h4 { margin: 0 0 3px 0; font-size: 9.5pt; color: #0F243E; }
+  .quiz-box {
+    background: #F6EFE0;
+    border: 1px solid #DFC996;
+    border-radius: 7px;
+    padding: 8px 11px;
+    font-size: 8.6pt;
+    margin-top: 7px;
+  }
+  .footer-note {
+    margin-top: 10px;
+    padding-top: 6px;
+    border-top: 1px solid #E2DACD;
+    font-size: 7.6pt;
+    color: #5C6B7A;
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+
+  <div class="masthead">
+    <div class="mast-top">
+      <span>INSTITUTIONAL MACRO &amp; EQUITY BRIEFING · 投资巨鳄每日图文早报</span>
+      <span>SYDNEY 2026-11-29 · US SESSION 2026-11-27</span>
+    </div>
+    <h1>【2026-11-29 美股早报】美东休市/周末前瞻（最近交易日 2026-11-27）</h1>
+    <div class="mast-index">检索索引：本地 2026-11-29 | 美东交易日 2026-11-27 | 当日关键词：#美股早报 #每日大事记 #AI算力分化 #美联储加息预期 #301关税 #VIX背离</div>
+  </div>
+
+  <div class="regime-banner">
+    <div><strong>当前周期定位（Market Regime）：</strong>高利率鹰派再定价 × AI 算力去伪存真分化期</div>
+    <div style="color:#1E3A5F;font-weight:700;">审慎偏多（反抽强劲但机构防线未撤）</div>
+  </div>
+
+  <div class="sec-title">
+    <span class="sec-num">01</span>
+    <h2>巨鳄核心研判（30 秒读懂今日定价逻辑）</h2>
+    <span class="sec-en">Executive CIO Verdict</span>
+  </div>
+  <div class="verdict-grid"><div class="verdict-item"><span class="v-num">01</span><div><strong>黑五半日市强反抽，但含金量待下周检验</strong>：标普 500 涨 +1.60% 录得 2025 年 4 月以来最佳单周（+5.6%），纳指飙升 +2.31%，AI 硬件与存储领衔修复；但假日缩量环境下空头回补权重偏高，周一常规流动性回归后的承接力才是真试金石。</div></div><div class="verdict-item"><span class="v-num">02</span><div><strong>跨资产发出罕见「高警惕背离」信号</strong>：大盘普涨之际，10 年期美债收益率反跳 +9bps 至 4.94%、美元升至 104.01、VIX 死守 23.81 纹丝不动、黄金大涨 +3.75%。这说明聪明钱并未因单日暴涨解除对 12 月 FOMC 加息与 301 关税的尾部防备。</div></div><div class="verdict-item"><span class="v-num">03</span><div><strong>AI 交易正式告别齐涨，进入「多空配对期」</strong>：美光（MU +7.60%）与 Meta（+3.19%）大涨，而 AMD（-3.46%）、AMZN（-2.37%）逆势收跌，NVDA 受标普负面信用观察与参议院听证牵制仅涨 +0.80%。巨鳄资金正从纯估值叙事转向严审 Capex 现金流回报。</div></div><div class="verdict-item"><span class="v-num">04</span><div><strong>下周进入 12 月决战窗口，赔率重于方向赌博</strong>：12 月 4 日美国 11 月非农就业（预期新增 9 万人、失业率 4.1%）、黄仁勋国会作证、Marvell 与 Salesforce 财报密集来袭。高波动背景下，结构化多空表达（如价差与配对）远优于无保护单边裸奔。</div></div></div>
+
+  <div class="chart-wrap avoid-break"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width="100%" style="font-family:'Microsoft YaHei','Segoe UI',sans-serif;">
+  <rect x="0" y="0" width="920" height="340" rx="10" fill="#FFFFFF" stroke="#E2DACD" stroke-width="1.2"/>
+  <rect x="0" y="0" width="920" height="40" rx="10" fill="#0F243E"/>
+  <rect x="0" y="28" width="920" height="12" fill="#0F243E"/>
+  <text x="20" y="25" font-size="13.5" font-weight="700" fill="#FFFFFF">图 1 · 美股主要指数 / ETF 与跨资产宏观全景仪表</text>
+  <text x="900" y="25" font-size="11" text-anchor="end" fill="#D4C29A">美东最新收盘：2026-11-27（黑五半日市）</text>
+
+  <text x="24" y="57" font-size="11.5" font-weight="700" fill="#1E3A5F">核心股指与 ETF 涨跌幅表现</text>
+  <line x1="520" y1="50" x2="520" y2="286" stroke="#E2DACD" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="534" y="53" font-size="11.5" font-weight="700" fill="#1E3A5F">跨资产定价锚（债 · 汇 · 波动率 · 商品）</text>
+
+  <line x1="226.0" y1="56" x2="226.0" y2="308" stroke="#0F243E" stroke-width="1.2" opacity="0.45"/><rect x="22" y="68" width="487" height="30" rx="4" fill="#F5F2EC" opacity="0.7"/><text x="30" y="87.0" font-size="12" font-weight="700" fill="#162231">QQQ (纳指100)</text><text x="208" y="87.0" font-size="11.5" font-family="Georgia, serif" text-anchor="end" fill="#5C6B7A">$650.99</text><rect x="226.0" y="73" width="189.0" height="20" rx="3.5" fill="#0D7A5F" opacity="0.90"/><text x="421.0" y="87.0" font-size="11.5" font-weight="700" text-anchor="start" fill="#0D7A5F">+2.69%</text><text x="30" y="121.0" font-size="12" font-weight="700" fill="#162231">纳斯达克综合</text><text x="208" y="121.0" font-size="11.5" font-family="Georgia, serif" text-anchor="end" fill="#5C6B7A">24,129.50</text><rect x="226.0" y="107" width="162.3" height="20" rx="3.5" fill="#0D7A5F" opacity="0.90"/><text x="394.3" y="121.0" font-size="11.5" font-weight="700" text-anchor="start" fill="#0D7A5F">+2.31%</text><rect x="22" y="136" width="487" height="30" rx="4" fill="#F5F2EC" opacity="0.7"/><text x="30" y="155.0" font-size="12" font-weight="700" fill="#162231">罗素 2000</text><text x="208" y="155.0" font-size="11.5" font-family="Georgia, serif" text-anchor="end" fill="#5C6B7A">2,750.30</text><rect x="226.0" y="141" width="120.1" height="20" rx="3.5" fill="#0D7A5F" opacity="0.90"/><text x="352.1" y="155.0" font-size="11.5" font-weight="700" text-anchor="start" fill="#0D7A5F">+1.71%</text><text x="30" y="189.0" font-size="12" font-weight="700" fill="#162231">标普 500</text><text x="208" y="189.0" font-size="11.5" font-family="Georgia, serif" text-anchor="end" fill="#5C6B7A">7,297.49</text><rect x="226.0" y="175" width="112.4" height="20" rx="3.5" fill="#0D7A5F" opacity="0.90"/><text x="344.4" y="189.0" font-size="11.5" font-weight="700" text-anchor="start" fill="#0D7A5F">+1.60%</text><rect x="22" y="204" width="487" height="30" rx="4" fill="#F5F2EC" opacity="0.7"/><text x="30" y="223.0" font-size="12" font-weight="700" fill="#162231">SPY (标普ETF)</text><text x="208" y="223.0" font-size="11.5" font-family="Georgia, serif" text-anchor="end" fill="#5C6B7A">$728.32</text><rect x="226.0" y="209" width="112.4" height="20" rx="3.5" fill="#0D7A5F" opacity="0.90"/><text x="344.4" y="223.0" font-size="11.5" font-weight="700" text-anchor="start" fill="#0D7A5F">+1.60%</text><text x="30" y="257.0" font-size="12" font-weight="700" fill="#162231">道琼斯工业</text><text x="208" y="257.0" font-size="11.5" font-family="Georgia, serif" text-anchor="end" fill="#5C6B7A">50,774.94</text><rect x="226.0" y="243" width="82.9" height="20" rx="3.5" fill="#0D7A5F" opacity="0.90"/><text x="314.9" y="257.0" font-size="11.5" font-weight="700" text-anchor="start" fill="#0D7A5F">+1.18%</text><rect x="22" y="272" width="487" height="30" rx="4" fill="#F5F2EC" opacity="0.7"/><text x="30" y="291.0" font-size="12" font-weight="700" fill="#162231">IWM (罗素ETF)</text><text x="208" y="291.0" font-size="11.5" font-family="Georgia, serif" text-anchor="end" fill="#5C6B7A">$272.99</text><rect x="226.0" y="277" width="63.2" height="20" rx="3.5" fill="#0D7A5F" opacity="0.90"/><text x="295.2" y="291.0" font-size="11.5" font-weight="700" text-anchor="start" fill="#0D7A5F">约+0.9%</text>
+  <rect x="532" y="58" width="178" height="68" rx="7" fill="#FFFFFF" stroke="#E2DACD" stroke-width="1"/><rect x="532" y="58" width="4" height="68" rx="2" fill="#C27D1A"/><text x="544" y="76" font-size="10.4" font-weight="700" fill="#5C6B7A">10 年期美债收益率</text><text x="544" y="100" font-size="15.8" font-weight="700" font-family="Georgia, serif" fill="#0F243E">4.94%</text><rect x="638" y="83" width="64" height="19" rx="9.5" fill="#FDF4E3"/><text x="670" y="96" font-size="10" font-weight="700" text-anchor="middle" fill="#C27D1A">+9 bps</text><text x="544" y="117" font-size="9.6" fill="#5C6B7A">逼近 5% 估值杀伤红线</text><rect x="724" y="58" width="178" height="68" rx="7" fill="#FFFFFF" stroke="#E2DACD" stroke-width="1"/><rect x="724" y="58" width="4" height="68" rx="2" fill="#0D7A5F"/><text x="736" y="76" font-size="10.4" font-weight="700" fill="#5C6B7A">美元指数 (DXY)</text><text x="736" y="100" font-size="15.8" font-weight="700" font-family="Georgia, serif" fill="#0F243E">104.01</text><rect x="830" y="83" width="64" height="19" rx="9.5" fill="#E7F5F0"/><text x="862" y="96" font-size="10" font-weight="700" text-anchor="middle" fill="#0D7A5F">+0.33%</text><text x="736" y="117" font-size="9.6" fill="#5C6B7A">鹰派利率与关税预期支撑</text><rect x="532" y="136" width="178" height="68" rx="7" fill="#FFFFFF" stroke="#E2DACD" stroke-width="1"/><rect x="532" y="136" width="4" height="68" rx="2" fill="#B83227"/><text x="544" y="154" font-size="10.4" font-weight="700" fill="#5C6B7A">恐慌指数 (VIX)</text><text x="544" y="178" font-size="15.8" font-weight="700" font-family="Georgia, serif" fill="#0F243E">23.81</text><rect x="638" y="161" width="64" height="19" rx="9.5" fill="#FCECEB"/><text x="670" y="174" font-size="10" font-weight="700" text-anchor="middle" fill="#B83227">0.00%</text><text x="544" y="195" font-size="9.6" fill="#5C6B7A">股涨 VIX 未跌·对冲高企</text><rect x="724" y="136" width="178" height="68" rx="7" fill="#FFFFFF" stroke="#E2DACD" stroke-width="1"/><rect x="724" y="136" width="4" height="68" rx="2" fill="#0D7A5F"/><text x="736" y="154" font-size="10.4" font-weight="700" fill="#5C6B7A">COMEX 黄金期货</text><text x="736" y="178" font-size="15.8" font-weight="700" font-family="Georgia, serif" fill="#0F243E">$3,668.5</text><rect x="830" y="161" width="64" height="19" rx="9.5" fill="#E7F5F0"/><text x="862" y="174" font-size="10" font-weight="700" text-anchor="middle" fill="#0D7A5F">+3.75%</text><text x="736" y="195" font-size="9.6" fill="#5C6B7A">关税+滞胀避险买盘涌入</text><rect x="532" y="214" width="370" height="68" rx="7" fill="#FFFFFF" stroke="#E2DACD" stroke-width="1"/><rect x="532" y="214" width="4" height="68" rx="2" fill="#B83227"/><text x="544" y="232" font-size="10.4" font-weight="700" fill="#5C6B7A">WTI 原油期货（全球需求晴雨表）</text><text x="544" y="256" font-size="15.8" font-weight="700" font-family="Georgia, serif" fill="#0F243E">$83.08 / 桶</text><rect x="830" y="239" width="64" height="19" rx="9.5" fill="#FCECEB"/><text x="862" y="252" font-size="10" font-weight="700" text-anchor="middle" fill="#B83227">-0.72%</text><text x="544" y="273" font-size="9.6" fill="#5C6B7A">301 贸易摩擦担忧压制工业与能源需求预期</text>
+
+  <rect x="18" y="296" width="884" height="30" rx="6" fill="#F6EFE0" stroke="#E3D2AA" stroke-width="1"/>
+  <text x="32" y="315" font-size="11.5" font-weight="700" fill="#0F243E">宏观定价状态：</text>
+  <text x="122" y="315" font-size="11.5" fill="#162231">股指强反抽与 4.94% 高美债、23.81 高 VIX、$3,668 创高黄金并存——典型的「事件前夕高波动多空拉锯」。</text>
+</svg></div>
+
+  <div class="avoid-break">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:22%;">核心指标</th>
+          <th style="width:17%;">收盘 / 最新</th>
+          <th style="width:18%;">涨跌幅 / 变动</th>
+          <th>买方定价信号</th>
+        </tr>
+      </thead>
+      <tbody><tr><td><strong>标普 500 / SPY</strong></td><td class="num">7,297.49 / $728.32</td><td class="num pos">+1.60%</td><td>11 大板块全红，周涨约 +5.6% 创年内高弹性修复</td></tr><tr><td><strong>纳斯达克 / QQQ</strong></td><td class="num">24,129.50 / $650.99</td><td class="num pos">+2.31% / +2.69%</td><td>AI 硬件与大科技主导反弹，但内部剧烈分化</td></tr><tr><td><strong>道指 / 罗素 2000</strong></td><td class="num">50,774.94 / 2,750.30</td><td class="num pos">+1.18% / +1.71%</td><td>道指创 2022 年 10 月来最佳周表现，中小盘同步回暖</td></tr><tr><td><strong>10 年期美债收益率</strong></td><td class="num">4.94%</td><td class="num warn">+9 bps (+1.33%)</td><td>Q3 GDP 4.3% + 核心 PCE 3.3% 强化 12 月加息定价</td></tr><tr><td><strong>美元指数 (DXY)</strong></td><td class="num">104.01</td><td class="num pos">+0.33% (+0.34)</td><td>利差优势与 301 关税升级预期共同推升美元</td></tr><tr><td><strong>恐慌指数 (VIX)</strong></td><td class="num">23.81</td><td class="num neg">0.00% (0.00)</td><td>典型高位钝化背离：机构持续买入看跌期权对冲下周风险</td></tr><tr><td><strong>黄金 / WTI 原油</strong></td><td class="num">$3,668.50 / $83.08</td><td class="num warn">+3.75% / -0.72%</td><td>金强油弱极端分化，市场交易「关税通胀+增长摩擦」</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="page-break"></div>
+  <div class="sec-title">
+    <span class="sec-num">02</span>
+    <h2>当期核心热点与巨鳄多空深度博弈</h2>
+    <span class="sec-en">Hedge Fund Long / Short Playbook</span>
+  </div>
+  
+        <div class="event-card avoid-break">
+          <div class="event-head">
+            <span class="event-tag">热点 1 · 宏观与利率周期</span>
+            <h3>强增长（GDP 4.3%）叠加黏性核心 PCE（3.3%），市场定价美联储 12 月重启加息 25bp</h3>
+          </div>
+          <p class="event-fact"><strong>事件与预期差：</strong>美国三季度 GDP 上修至 4.3%（三年最快），10 月核心 PCE 同比黏在 3.3%，直接扭转市场对宽松路径的幻想。 10 年期美债收益率收报 4.94% 逼近 5% 心理大关，利率期货高概率计入 12 月 8–9 日 FOMC 加息 25bp，但股市尚未完全计入“利率突破 5% 后估值再压缩”的尾部冲击。</p>
+          <div class="ls-grid">
+            <div class="ls-box bull">
+              <div class="ls-title">▲ 多头逻辑（Bull Case）</div>
+              <p>（做多逻辑）若 12 月 4 日非农新增低于 9 万人或薪资降温，美债收益率将从 4.94% 快速回落，引发高久期科技成长股（QQQ、软件与 AI 平台）的估值二次修复与圣诞行情（Santa Claus Rally）。</p>
+            </div>
+            <div class="ls-box bear">
+              <div class="ls-title">▼ 空头逻辑与证伪红线（Bear &amp; Invalidation）</div>
+              <p>（做空逻辑 &amp; 证伪红线）若非农再度爆表且核心通胀预期抬头，10Y 美债有效站稳 5.0% 上方将触发高估值长久期资产杀估值；空头证伪红线为 10Y 美债回落破 4.75% 且美联储官员释放鸽派安抚。</p>
+            </div>
+          </div>
+          <div class="inst-bar"><strong>机构多空工具映射：</strong>多头偏好 QQQ/高质量现金流大科技或看涨价差（Bull Call Spread）；空头或对冲盘常采用做空长久期无盈利科技/高估值小盘、配置 Bear Put Spread，或通过短债/黄金对冲利率脉冲。</div>
+        </div>
+        <div class="event-card avoid-break">
+          <div class="event-head">
+            <span class="event-tag">热点 2 · AI 算力治理与周期分化</span>
+            <h3>英伟达治理余震（标普负面信用观察 + 参议院听证）触发 AI 产业链「去伪存真」</h3>
+          </div>
+          <p class="event-fact"><strong>事件与预期差：</strong>黄仁勋突发离职并戏剧性复职后余波未平，标普全球将 NVDA 列入“负面信用观察名单”，其本人即将出席美国参议院银行委员会听证；同时 Anthropic IPO 降温引发市场重估循环融资与 Capex 变现。 黑五科技狂欢中 NVDA 仅微涨 +0.80%（$150.49），大幅跑输 QQQ（+2.69%）和存储龙头 MU（+7.60%），而 AMD 逆势大跌 -3.46%，说明资金正重新给半导体子赛道排序。</p>
+          <div class="ls-grid">
+            <div class="ls-box bull">
+              <div class="ls-title">▲ 多头逻辑（Bull Case）</div>
+              <p>（做多逻辑）AI 基础设施需求供不应求的产业大周期未变；存储（MU）及盈利可见度高的平台型变现龙头（META +3.19%）受单家治理风波冲击小，且若下周听证与 Marvell 财报打消算力砍单疑虑，NVDA 存在压制解除后的补涨空间。</p>
+            </div>
+            <div class="ls-box bear">
+              <div class="ls-title">▼ 空头逻辑与证伪红线（Bear &amp; Invalidation）</div>
+              <p>（做空逻辑 &amp; 证伪红线）若听证会暴露监管/出口或融资结构超预期收紧，叠加高利率放大重资本开支折现成本，纯高估值二线芯片与缺乏护城河的 AI 叙事股易遭戴维斯双杀；空头证伪红线为 NVDA 放量重夺相对 QQQ 强势领涨位且 Marvell 指引全面超预期。</p>
+            </div>
+          </div>
+          <div class="inst-bar"><strong>机构多空工具映射：</strong>顶级对冲基金在此阶段最青睐「行业内配对交易（Pair Trade）」：做多高景气度/强现金流龙头（如 MU、META），同时做空景气走弱或承压标的（如相对弱势半导体）以剥离大盘系统性 Beta 风险。</div>
+        </div>
+        <div class="event-card avoid-break">
+          <div class="event-head">
+            <span class="event-tag">热点 3 · 贸易政策与跨资产对冲</span>
+            <h3>美国推进针对中欧等多国新一轮 301 关税，引爆黄金（+3.75%）与油价（-0.72%）剪刀差</h3>
+          </div>
+          <p class="event-fact"><strong>事件与预期差：</strong>Bloomberg 与 WSJ 报道美国正推动针对中国、欧盟及十余个贸易伙伴的新一轮 301 条款关税，剑指所谓产能过剩与产业补贴。 黄金期货单日暴涨 +3.75% 至 $3,668.50/盎司、美元走强至 104.01，而原油收跌 -0.72%；反常的是中概互联网 KWEB 黑五反抽 +4.44%，显示短线情绪修复与中期关税阴霾形成强烈博弈。</p>
+          <div class="ls-grid">
+            <div class="ls-box bull">
+              <div class="ls-title">▲ 多头逻辑（Bull Case）</div>
+              <p>（做多逻辑）黄金兼具「对冲关税引发的二次通胀 + 对冲地缘/股市高 VIX」双重红利，在美元走强背景下仍能大涨 +3.75%，凸显极强独立主升趋势；若后续关税谈判出现豁免缓和，KWEB 低估值弹性亦具阶段修复空间。</p>
+            </div>
+            <div class="ls-box bear">
+              <div class="ls-title">▼ 空头逻辑与证伪红线（Bear &amp; Invalidation）</div>
+              <p>（做空逻辑 &amp; 证伪红线）关税落地对高度依赖跨境供应链的制造、零售及中概出口链构成盈利下修压力；对黄金空头而言，唯有「非农爆冷降通胀 + 关税超预期撤回」才会触发避险溢价急撤（多头证伪红线设在跌破黑五暴涨起涨点）。</p>
+            </div>
+          </div>
+          <div class="inst-bar"><strong>机构多空工具映射：</strong>跨资产组合中，多头常用黄金 ETF（GLD）作为股票多头的天然尾部保护垫；针对关税敏感板块或中概短线波动，机构常以小仓位虚值 Put 保护多头利润，避免直接裸空遭遇政策反转逼空。</div>
+        </div>
+
+  <div class="page-break"></div>
+  <div class="sec-title">
+    <span class="sec-num">03</span>
+    <h2>阶段强势主线、板块轮动与核心赛道全景</h2>
+    <span class="sec-en">Stage Regime &amp; Momentum Rotation</span>
+  </div>
+  <div class="chart-wrap avoid-break"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="100%" style="font-family:'Microsoft YaHei','Segoe UI',sans-serif;">
+  <rect x="0" y="0" width="920" height="380" rx="10" fill="#FFFFFF" stroke="#E2DACD" stroke-width="1.2"/>
+  <rect x="0" y="0" width="920" height="40" rx="10" fill="#0F243E"/>
+  <rect x="0" y="28" width="920" height="12" fill="#0F243E"/>
+  <text x="20" y="25" font-size="13.5" font-weight="700" fill="#FFFFFF">图 2 · 板块强弱结构与核心自选股 / 阶段龙头多空对比</text>
+  <text x="900" y="25" font-size="11" text-anchor="end" fill="#D4C29A">★ 标注为高弹性异动标的（|涨跌幅| ≥ 2%）</text>
+  <line x1="442" y1="50" x2="442" y2="366" stroke="#E2DACD" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="24" y="55" font-size="11.5" font-weight="700" fill="#1E3A5F">标普 500 领涨 vs 滞涨/防御板块</text><line x1="134.0" y1="64" x2="134.0" y2="262" stroke="#0F243E" stroke-width="1.1" opacity="0.45"/><rect x="18" y="65" width="412" height="26" rx="3" fill="#F6F3ED" opacity="0.7"/><text x="24" y="82.0" font-size="11" font-weight="700" fill="#162231">信息技术 (XLK) ★</text><rect x="134.0" y="69" width="194.9" height="18.0" rx="3" fill="#0D7A5F" opacity="0.95"/><text x="333.9" y="82.0" font-size="10.8" font-weight="700" text-anchor="start" fill="#0D7A5F">+2.80%</text><text x="24" y="110.0" font-size="11" font-weight="700" fill="#162231">可选消费 (XLY) ★</text><rect x="134.0" y="97" width="146.2" height="18.0" rx="3" fill="#0D7A5F" opacity="0.95"/><text x="285.2" y="110.0" font-size="10.8" font-weight="700" text-anchor="start" fill="#0D7A5F">+2.10%</text><rect x="18" y="121" width="412" height="26" rx="3" fill="#F6F3ED" opacity="0.7"/><text x="24" y="138.0" font-size="11" font-weight="700" fill="#162231">通信服务 (XLC) ★</text><rect x="134.0" y="125" width="139.2" height="18.0" rx="3" fill="#0D7A5F" opacity="0.95"/><text x="278.2" y="138.0" font-size="10.8" font-weight="700" text-anchor="start" fill="#0D7A5F">+2.00%</text><text x="24" y="166.0" font-size="11" font-weight="600" fill="#162231">标普500基准</text><rect x="134.0" y="153" width="111.4" height="18.0" rx="3" fill="#0D7A5F" opacity="0.68"/><text x="250.4" y="166.0" font-size="10.8" font-weight="700" text-anchor="start" fill="#0D7A5F">+1.60%</text><rect x="18" y="177" width="412" height="26" rx="3" fill="#F6F3ED" opacity="0.7"/><text x="24" y="194.0" font-size="11" font-weight="600" fill="#162231">必选消费 (XLP)</text><rect x="134.0" y="181" width="27.8" height="18.0" rx="3" fill="#0D7A5F" opacity="0.68"/><text x="166.8" y="194.0" font-size="10.8" font-weight="700" text-anchor="start" fill="#0D7A5F">+0.40%</text><text x="24" y="222.0" font-size="11" font-weight="600" fill="#162231">医疗保健 (XLV)</text><rect x="134.0" y="209" width="20.9" height="18.0" rx="3" fill="#0D7A5F" opacity="0.68"/><text x="159.9" y="222.0" font-size="10.8" font-weight="700" text-anchor="start" fill="#0D7A5F">+0.30%</text><rect x="18" y="233" width="412" height="26" rx="3" fill="#F6F3ED" opacity="0.7"/><text x="24" y="250.0" font-size="11" font-weight="600" fill="#162231">公用事业 (XLU)</text><rect x="134.0" y="237" width="20.9" height="18.0" rx="3" fill="#0D7A5F" opacity="0.68"/><text x="159.9" y="250.0" font-size="10.8" font-weight="700" text-anchor="start" fill="#0D7A5F">+0.30%</text>
+  <text x="462" y="55" font-size="11.5" font-weight="700" fill="#1E3A5F">核心自选股 &amp; 阶段强势/异动龙头（★ = 涨跌超 ±2%）</text><line x1="651.8" y1="64" x2="651.8" y2="358.0" stroke="#0F243E" stroke-width="1.1" opacity="0.45"/><rect x="456" y="65.0" width="446" height="20.46153846153846" rx="3" fill="#F6F3ED" opacity="0.7"/><text x="462" y="79.23076923076923" font-size="11" font-weight="700" fill="#162231">MU (美光) ★</text><rect x="651.8" y="69.0" width="156.1" height="12.5" rx="3" fill="#0D7A5F" opacity="0.95"/><text x="812.9" y="79.23076923076923" font-size="10.8" font-weight="700" text-anchor="start" fill="#0D7A5F">+7.60%</text><text x="462" y="101.69230769230768" font-size="11" font-weight="700" fill="#162231">TSLA (特斯拉) ★</text><rect x="651.8" y="91.46153846153845" width="107.2" height="12.5" rx="3" fill="#0D7A5F" opacity="0.95"/><text x="764.0" y="101.69230769230768" font-size="10.8" font-weight="700" text-anchor="start" fill="#0D7A5F">+5.22%</text><rect x="456" y="109.92307692307692" width="446" height="20.46153846153846" rx="3" fill="#F6F3ED" opacity="0.7"/><text x="462" y="124.15384615384615" font-size="11" font-weight="700" fill="#162231">KWEB (中概互联) ★</text><rect x="651.8" y="113.92307692307692" width="91.2" height="12.5" rx="3" fill="#0D7A5F" opacity="0.95"/><text x="748.0" y="124.15384615384615" font-size="10.8" font-weight="700" text-anchor="start" fill="#0D7A5F">+4.44%</text><text x="462" y="146.6153846153846" font-size="11" font-weight="700" fill="#162231">GOLD (黄金期货) ★</text><rect x="651.8" y="136.3846153846154" width="77.0" height="12.5" rx="3" fill="#0D7A5F" opacity="0.95"/><text x="733.8" y="146.6153846153846" font-size="10.8" font-weight="700" text-anchor="start" fill="#0D7A5F">+3.75%</text><rect x="456" y="154.84615384615384" width="446" height="20.46153846153846" rx="3" fill="#F6F3ED" opacity="0.7"/><text x="462" y="169.07692307692307" font-size="11" font-weight="700" fill="#162231">COIN (Coinbase) ★</text><rect x="651.8" y="158.84615384615384" width="65.7" height="12.5" rx="3" fill="#0D7A5F" opacity="0.95"/><text x="722.6" y="169.07692307692307" font-size="10.8" font-weight="700" text-anchor="start" fill="#0D7A5F">+3.20%</text><text x="462" y="191.53846153846152" font-size="11" font-weight="700" fill="#162231">META (Meta) ★</text><rect x="651.8" y="181.3076923076923" width="65.5" height="12.5" rx="3" fill="#0D7A5F" opacity="0.95"/><text x="722.3" y="191.53846153846152" font-size="10.8" font-weight="700" text-anchor="start" fill="#0D7A5F">+3.19%</text><rect x="456" y="199.76923076923077" width="446" height="20.46153846153846" rx="3" fill="#F6F3ED" opacity="0.7"/><text x="462" y="214.0" font-size="11" font-weight="600" fill="#162231">AAPL (苹果)</text><rect x="651.8" y="203.76923076923077" width="17.0" height="12.5" rx="3" fill="#0D7A5F" opacity="0.68"/><text x="673.9" y="214.0" font-size="10.8" font-weight="700" text-anchor="start" fill="#0D7A5F">+0.83%</text><text x="462" y="236.46153846153845" font-size="11" font-weight="600" fill="#162231">NVDA (英伟达)</text><rect x="651.8" y="226.23076923076923" width="16.4" height="12.5" rx="3" fill="#0D7A5F" opacity="0.68"/><text x="673.3" y="236.46153846153845" font-size="10.8" font-weight="700" text-anchor="start" fill="#0D7A5F">+0.80%</text><rect x="456" y="244.69230769230768" width="446" height="20.46153846153846" rx="3" fill="#F6F3ED" opacity="0.7"/><text x="462" y="258.9230769230769" font-size="11" font-weight="600" fill="#162231">GOOGL (谷歌)</text><rect x="651.8" y="248.69230769230768" width="14.0" height="12.5" rx="3" fill="#0D7A5F" opacity="0.68"/><text x="670.8" y="258.9230769230769" font-size="10.8" font-weight="700" text-anchor="start" fill="#0D7A5F">+0.68%</text><text x="462" y="281.38461538461536" font-size="11" font-weight="600" fill="#162231">MSFT (微软)</text><rect x="651.8" y="271.15384615384613" width="12.3" height="12.5" rx="3" fill="#0D7A5F" opacity="0.68"/><text x="669.2" y="281.38461538461536" font-size="10.8" font-weight="700" text-anchor="start" fill="#0D7A5F">+0.60%</text><rect x="456" y="289.6153846153846" width="446" height="20.46153846153846" rx="3" fill="#F6F3ED" opacity="0.7"/><text x="462" y="303.8461538461538" font-size="11" font-weight="600" fill="#162231">AVGO (博通)</text><rect x="649.3" y="293.6153846153846" width="2.5" height="12.5" rx="3" fill="#B83227" opacity="0.68"/><text x="644.3" y="303.8461538461538" font-size="10.8" font-weight="700" text-anchor="end" fill="#B83227">-0.07%</text><text x="462" y="326.3076923076923" font-size="11" font-weight="700" fill="#162231">AMZN (亚马逊) ★</text><rect x="603.2" y="316.0769230769231" width="48.7" height="12.5" rx="3" fill="#B83227" opacity="0.95"/><text x="598.2" y="326.3076923076923" font-size="10.8" font-weight="700" text-anchor="end" fill="#B83227">-2.37%</text><rect x="456" y="334.53846153846155" width="446" height="20.46153846153846" rx="3" fill="#F6F3ED" opacity="0.7"/><text x="462" y="348.7692307692308" font-size="11" font-weight="700" fill="#162231">AMD (超威) ★</text><rect x="580.8" y="338.53846153846155" width="71.1" height="12.5" rx="3" fill="#B83227" opacity="0.95"/><text x="575.8" y="348.7692307692308" font-size="10.8" font-weight="700" text-anchor="end" fill="#B83227">-3.46%</text>
+</svg></div>
+  <div class="chart-wrap avoid-break"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 370" width="100%" style="font-family:'Microsoft YaHei','Segoe UI',sans-serif;">
+  <defs><marker id="arrow-0" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#0D7A5F"/></marker><marker id="arrow-1" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#B5852A"/></marker><marker id="arrow-2" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#235789"/></marker><marker id="arrow-3" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#7C3AED"/></marker><marker id="arrow-4" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#0E7490"/></marker><marker id="arrow-5" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#B83227"/></marker></defs>
+  <rect x="0" y="0" width="920" height="370" rx="10" fill="#FFFFFF" stroke="#E2DACD" stroke-width="1.2"/>
+  <rect x="0" y="0" width="920" height="40" rx="10" fill="#0F243E"/>
+  <rect x="0" y="28" width="920" height="12" fill="#0F243E"/>
+  <text x="20" y="25" font-size="13.5" font-weight="700" fill="#FFFFFF">图 3 · 阶段主线相对强弱与资金轮动象限图（RRG 模型）</text>
+  <text x="900" y="25" font-size="11" text-anchor="end" fill="#D4C29A">虚线箭头表示阶段动量迁移方向（空心起点 → 实心当前）</text>
+
+  <rect x="64" y="58" width="280.0" height="133.0" fill="#ECF3FA"/>
+  <rect x="344.0" y="58" width="280.0" height="133.0" fill="#EAF6F1"/>
+  <rect x="64" y="191.0" width="280.0" height="133.0" fill="#FDEEEE"/>
+  <rect x="344.0" y="191.0" width="280.0" height="133.0" fill="#FEF6E6"/>
+  <rect x="64" y="58" width="560" height="266" fill="none" stroke="#E2DACD" stroke-width="1.2"/>
+
+  <line x1="344.0" y1="58" x2="344.0" y2="324" stroke="#0F243E" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.5"/>
+  <line x1="64" y1="191.0" x2="624" y2="191.0" stroke="#0F243E" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.5"/>
+
+  <text x="74" y="76" font-size="10.5" font-weight="700" fill="#235789">↖ 超跌修复区 (Improving)</text>
+  <text x="614" y="76" font-size="10.5" font-weight="700" text-anchor="end" fill="#0D7A5F">领涨主升区 (Leading) ↗</text>
+  <text x="74" y="316" font-size="10.5" font-weight="700" fill="#B83227">↙ 弱势承压区 (Lagging)</text>
+  <text x="614" y="316" font-size="10.5" font-weight="700" text-anchor="end" fill="#C27D1A">高位分歧区 (Weakening) ↘</text>
+
+  <text x="344.0" y="348" font-size="11" font-weight="700" text-anchor="middle" fill="#5C6B7A">相对强弱（RS-Ratio：跑输基准 ◀ 100 ▶ 跑赢基准）</text>
+  <text x="24" y="191.0" font-size="11" font-weight="700" text-anchor="middle" fill="#5C6B7A" transform="rotate(-90 24 191.0)">动量加速度（RS-Momentum）</text>
+
+  <line x1="428.0" y1="172.0" x2="547.0" y2="118.8" stroke="#0D7A5F" stroke-width="2.2" stroke-dasharray="4,3" opacity="0.85" marker-end="url(#arrow-0)"/><circle cx="428.0" cy="172.0" r="4" fill="#FFFFFF" stroke="#0D7A5F" stroke-width="1.8"/><circle cx="547.0" cy="118.8" r="9" fill="#0D7A5F" opacity="0.92"/><text x="547.0" y="122.3" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">1</text><text x="534.0" y="137.8" font-size="10.2" font-weight="700" text-anchor="end" fill="#162231">黄金与抗滞胀避险</text><line x1="291.5" y1="236.6" x2="456.0" y2="99.8" stroke="#B5852A" stroke-width="2.2" stroke-dasharray="4,3" opacity="0.85" marker-end="url(#arrow-1)"/><circle cx="291.5" cy="236.6" r="4" fill="#FFFFFF" stroke="#B5852A" stroke-width="1.8"/><circle cx="456.0" cy="99.8" r="9" fill="#B5852A" opacity="0.92"/><text x="456.0" y="103.3" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">2</text><text x="469.0" y="85.8" font-size="10.2" font-weight="700" text-anchor="start" fill="#162231">AI存储与光硬件</text><line x1="197.0" y1="206.2" x2="323.0" y2="115.0" stroke="#235789" stroke-width="2.2" stroke-dasharray="4,3" opacity="0.85" marker-end="url(#arrow-2)"/><circle cx="197.0" cy="206.2" r="4" fill="#FFFFFF" stroke="#235789" stroke-width="1.8"/><circle cx="323.0" cy="115.0" r="9" fill="#235789" opacity="0.92"/><text x="323.0" y="118.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">3</text><text x="336.0" y="134.0" font-size="10.2" font-weight="700" text-anchor="start" fill="#162231">中概互联网 (KWEB)</text><line x1="456.0" y1="160.6" x2="400.0" y2="213.8" stroke="#7C3AED" stroke-width="2.2" stroke-dasharray="4,3" opacity="0.85" marker-end="url(#arrow-3)"/><circle cx="456.0" cy="160.6" r="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8"/><circle cx="400.0" cy="213.8" r="9" fill="#7C3AED" opacity="0.92"/><text x="400.0" y="217.3" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">4</text><text x="413.0" y="232.8" font-size="10.2" font-weight="700" text-anchor="start" fill="#162231">科技七巨头 (分化)</text><line x1="134.0" y1="263.2" x2="218.0" y2="156.8" stroke="#0E7490" stroke-width="2.2" stroke-dasharray="4,3" opacity="0.85" marker-end="url(#arrow-4)"/><circle cx="134.0" cy="263.2" r="4" fill="#FFFFFF" stroke="#0E7490" stroke-width="1.8"/><circle cx="218.0" cy="156.8" r="9" fill="#0E7490" opacity="0.92"/><text x="218.0" y="160.3" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">5</text><text x="231.0" y="175.8" font-size="10.2" font-weight="700" text-anchor="start" fill="#162231">加密货币概念</text><line x1="330.0" y1="219.5" x2="239.0" y2="255.6" stroke="#B83227" stroke-width="2.2" stroke-dasharray="4,3" opacity="0.85" marker-end="url(#arrow-5)"/><circle cx="330.0" cy="219.5" r="4" fill="#FFFFFF" stroke="#B83227" stroke-width="1.8"/><circle cx="239.0" cy="255.6" r="9" fill="#B83227" opacity="0.92"/><text x="239.0" y="259.1" font-size="9.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">6</text><text x="252.0" y="274.6" font-size="10.2" font-weight="700" text-anchor="start" fill="#162231">传统防御 (公用/医疗)</text>
+  <rect x="644" y="62" width="258" height="39" rx="6" fill="#FAF8F4" stroke="#E2DACD" stroke-width="1"/><circle cx="660" cy="81.5" r="8.5" fill="#0D7A5F"/><text x="660" y="85" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">1</text><text x="676" y="78" font-size="11" font-weight="700" fill="#162231">黄金与抗滞胀避险</text><text x="676" y="93" font-size="9.8" fill="#5C6B7A">主升延续 · 领涨主升区</text><rect x="644" y="107" width="258" height="39" rx="6" fill="#FAF8F4" stroke="#E2DACD" stroke-width="1"/><circle cx="660" cy="126.5" r="8.5" fill="#B5852A"/><text x="660" y="130" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">2</text><text x="676" y="123" font-size="11" font-weight="700" fill="#162231">AI存储与光硬件</text><text x="676" y="138" font-size="9.8" fill="#5C6B7A">超跌暴拉 · 快速切入领涨区</text><rect x="644" y="152" width="258" height="39" rx="6" fill="#FAF8F4" stroke="#E2DACD" stroke-width="1"/><circle cx="660" cy="171.5" r="8.5" fill="#235789"/><text x="660" y="175" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">3</text><text x="676" y="168" font-size="11" font-weight="700" fill="#162231">中概互联网 (KWEB)</text><text x="676" y="183" font-size="9.8" fill="#5C6B7A">超跌修复 · 改善区冲刺</text><rect x="644" y="197" width="258" height="39" rx="6" fill="#FAF8F4" stroke="#E2DACD" stroke-width="1"/><circle cx="660" cy="216.5" r="8.5" fill="#7C3AED"/><text x="660" y="220" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">4</text><text x="676" y="213" font-size="11" font-weight="700" fill="#162231">科技七巨头 (分化)</text><text x="676" y="228" font-size="9.8" fill="#5C6B7A">高位分歧 · 内部结构切换</text><rect x="644" y="242" width="258" height="39" rx="6" fill="#FAF8F4" stroke="#E2DACD" stroke-width="1"/><circle cx="660" cy="261.5" r="8.5" fill="#0E7490"/><text x="660" y="265" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">5</text><text x="676" y="258" font-size="11" font-weight="700" fill="#162231">加密货币概念</text><text x="676" y="273" font-size="9.8" fill="#5C6B7A">超卖反弹 · ETF流出压制</text><rect x="644" y="287" width="258" height="39" rx="6" fill="#FAF8F4" stroke="#E2DACD" stroke-width="1"/><circle cx="660" cy="306.5" r="8.5" fill="#B83227"/><text x="660" y="310" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">6</text><text x="676" y="303" font-size="11" font-weight="700" fill="#162231">传统防御 (公用/医疗)</text><text x="676" y="318" font-size="9.8" fill="#5C6B7A">弱势滞涨 · 资金流出区</text>
+</svg></div>
+  <div class="tracks-box avoid-break"><div class="track-item"><strong>AI 算力与半导体</strong>：从齐涨全面切入「硬件存储强（MU +7.60%）、龙头受监管压制（NVDA +0.80%）、弱者掉队（AMD -3.46%、AVGO -0.07%）」的高分化阶段。</div><div class="track-item"><strong>科技七巨头</strong>：TSLA（+5.22%）与 META（+3.19%）领衔进攻，AAPL（+0.83%）、GOOGL（+0.68%）、MSFT（+0.60%）温和跟涨，AMZN（约 -2.37%）掉队。</div><div class="track-item"><strong>中概股与加密货币</strong>：KWEB 飙升 +4.44%（$22.11）受益风偏回暖但头顶 301 关税风险；比特币稳守 $60,000–$64,000（11 月现货 ETF 累计净流出 $53.9 亿），COIN 超卖反弹 +3.20%（$107.04），MSTR 同步回升（精确涨幅暂缺）。</div><div class="track-item"><strong>能源与贵金属</strong>：黄金期货大涨 +3.75% 创强势主升，WTI 原油微跌 -0.72%（$83.08），交易逻辑完全由“通胀避险 &gt; 实体需求”主导。</div></div>
+
+  <div class="page-break"></div>
+  <div class="sec-title">
+    <span class="sec-num">04</span>
+    <h2>阶段强势股追踪池（动态延续与证伪红线）</h2>
+    <span class="sec-en">Stage Leaders Watchlist</span>
+  </div>
+  <div class="avoid-break">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:15%;">标的 / 赛道</th>
+          <th style="width:14%;">最新价 / 涨跌</th>
+          <th style="width:17%;">阶段状态</th>
+          <th style="width:27%;">多头强化催化</th>
+          <th style="width:27%;">空头预警 / 证伪红线</th>
+        </tr>
+      </thead>
+      <tbody><tr><td><strong>MU (美光)</strong><br><span class="sub">AI 存储硬件</span></td><td class="num">$646.95<br><span class="pos">+7.60%</span></td><td><span class="pill pill-green">超跌强动量龙头</span><br><span class="sub">入池：2026-11-27</span></td><td>存储与光硬件接棒领涨 AI 板块，避开单一 GPU 治理风波，资金回补弹性第一</td><td class="neg-text">周一常规成交量放大时回吐黑五一半以上涨幅，或 Marvell 财报引发硬件链集体杀跌</td></tr><tr><td><strong>GOLD (黄金)</strong><br><span class="sub">避险与抗滞胀主线</span></td><td class="num">$3,668.50<br><span class="pos">+3.75%</span></td><td><span class="pill pill-green">延续强化·趋势主升</span><br><span class="sub">入池：2026-11-27</span></td><td>强美元+高美债环境下逆势大涨，301 关税与 3.3% 黏性通胀强化资产配置需求</td><td class="neg-text">11 月非农爆冷叠加关税实质性缓和，导致金价放量失守 $3,550 突破区</td></tr><tr><td><strong>TSLA (特斯拉)</strong><br><span class="sub">科技七巨头/高Beta</span></td><td class="num">$400.00<br><span class="pos">+5.22%</span></td><td><span class="pill pill-blue">突破整数关口</span><br><span class="sub">入池：2026-11-27</span></td><td>强劲重返 $400 心理大关，带动标普可选消费（+2.1%）位居涨幅次席</td><td class="neg-text">高利率冲击下快速跌回 $385 下方形成假突破</td></tr><tr><td><strong>META (Meta)</strong><br><span class="sub">七巨头/AI变现龙头</span></td><td class="num">$628.96<br><span class="pos">+3.19%</span></td><td><span class="pill pill-green">盈利确定性领跑</span><br><span class="sub">入池：2026-11-27</span></td><td>广告现金流足以覆盖 AI 资本开支，成为大科技内部资金首选避风港与进攻矛</td><td class="neg-text">10Y 美债突破 5.0% 引发纳指权重股无差别去杠杆</td></tr><tr><td><strong>AMD / AMZN</strong><br><span class="sub">芯片/云电商弱势分化</span></td><td class="num">$406.20 / $244.43<br><span class="neg">-3.46% / -2.37%</span></td><td><span class="pill pill-red">空头观察·相对弱势</span><br><span class="sub">入池：2026-11-27</span></td><td>唯有重返跑赢 QQQ 且放量收复周五大阴线，方可解除弱势警报</td><td class="neg-text">（弱势延续信号）若下周大盘震荡回调，此类大涨日逆势下跌标的极易成为机构首选做空/减仓腿</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="avoid-break">
+    <div class="sec-title">
+      <span class="sec-num">05</span>
+      <h2>华尔街顶级机构多空分歧（共识 vs 预期差）</h2>
+      <span class="sec-en">Wall Street Bull vs Bear</span>
+    </div>
+    <div class="ws-grid">
+      <div class="ws-card bull">
+        <h3>▲ 多头阵营核心逻辑</h3>
+        <ul><li><strong>高盛（Goldman Sachs）</strong>：标普 12 个月目标看至 8,700 点；承认 12 月存在季节性波动摩擦，但坚持企业双位数盈利扩张与 AI 效率红利将主导中期上行。</li><li><strong>摩根士丹利（Morgan Stanley）</strong>：上调全球股票至「最大超配」，同样看高标普至 8,700 点，认为拥挤交易外的相对估值与盈利广度正在改善。</li><li><strong>瑞银（UBS）</strong>：给出主流大行最高标普上沿目标 8,900 点，主张 AI 超级周期在工作流落地加速，近期回调提供了逢低布局窗口。</li></ul>
+      </div>
+      <div class="ws-card bear">
+        <h3>▼ 谨慎 / 空头阵营核心警示</h3>
+        <ul><li><strong>摩根大通（JPMorgan）</strong>：立场显著更谨慎，标普基准目标仅看 8,200 点；Dubravko Lakos-Bujas 团队警示美联储潜在 25bp 加息与高美债利率将持续压制重资本科技股估值。</li><li><strong>空头与现实派共识</strong>：指出 AI 生态正出现「感知与变现落差」——从 Anthropic IPO 降温到循环融资审查，市场要求从估值扩张（PE）切换为硬现金流兑现（EPS），高 VIX（23.81）下易反复震荡。</li></ul>
+      </div>
+    </div>
+    <div class="ws-synthesis"><strong>巨鳄综合研判：</strong>多空分歧的本质并非「AI 是否有未来」，而是「4.94% 美债利率 + 12 月鹰派联储能否允许估值继续提前透支」。在 8,200 与 8,700–8,900 的博弈区间里，重盈利兑现与多空对冲比单纯赌指数方向胜率高得多。</div>
+  </div>
+
+  <div class="avoid-break">
+    <div class="sec-title">
+      <span class="sec-num">06</span>
+      <h2>盘后 / 周末与下一阶段关键催化雷达</h2>
+      <span class="sec-en">Upcoming Catalysts &amp; Risk Radar</span>
+    </div>
+    <div class="cat-card"><div class="cat-time">周一 11/30 开盘</div><div class="cat-body"><strong>黑五缩量反弹后的首场常规流动性压力测试</strong> — 检验 MU/TSLA/META 强势延续性与 VIX 是否回落破 20，谨防假日涨幅回吐。</div></div><div class="cat-card"><div class="cat-time">下周中（待定日）</div><div class="cat-body"><strong>黄仁勋出席美国参议院银行委员会听证 + 301 关税细则动态</strong> — 直接左右 NVDA 信用观察压制是否解除，以及中概股/跨国硬件供应链的风险溢价。</div></div><div class="cat-card"><div class="cat-time">下周财报窗口</div><div class="cat-body"><strong>Marvell Technology &amp; Salesforce 财报</strong> — Marvell 检验定制 AI 芯片与数据中心光互联真实订单；Salesforce 检验企业级 AI 软件商业化与 2027 IT 预算。</div></div><div class="cat-card"><div class="cat-time">周五 12/04 21:30</div><div class="cat-body"><strong>美国 11 月非农就业报告（重中之重）</strong> — 预期新增约 9 万人、失业率 4.1%；12 月 8–9 日 FOMC 决议前最后一道核心阀门，决定 10Y 美债是冲破 5% 还是回落释放股市压力。</div></div>
+  </div>
+
+  <div class="page-break"></div>
+  <div class="sec-title">
+    <span class="sec-num">07</span>
+    <h2>每日系统化投研学院（持续进阶 · 永不重复）</h2>
+    <span class="sec-en">Institutional Investor Academy</span>
+  </div>
+  <div class="lesson-banner avoid-break">
+    <div class="lesson-top">
+      <span>模块一：宏观周期与利率流动性定价 · L01</span>
+      <span>课程进度：1 / 30（3%）</span>
+    </div>
+    <h3>VIX 恐慌指数、期限结构与「股涨 VIX 滞跌」背离信号</h3>
+    <div class="prog-track"><div class="prog-fill"></div></div>
+  </div>
+
+  <div class="chart-wrap avoid-break"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 310" width="100%" style="font-family:'Microsoft YaHei','Segoe UI',sans-serif;">
+  <rect x="0" y="0" width="920" height="310" rx="10" fill="#FFFFFF" stroke="#E2DACD" stroke-width="1.2"/>
+  <rect x="0" y="0" width="920" height="40" rx="10" fill="#0F243E"/>
+  <rect x="0" y="28" width="920" height="12" fill="#0F243E"/>
+  <text x="20" y="25" font-size="13.5" font-weight="700" fill="#FFFFFF">图 4 · 模块一第 1 课机制图解：正常负相关 vs 11/27「股涨 VIX 滞跌」高位钝化背离</text>
+  <text x="900" y="25" font-size="11" text-anchor="end" fill="#D4C29A">L01 专题实战可视化 · 机构尾部对冲识别</text>
+
+  <rect x="20" y="54" width="424" height="196" rx="8" fill="#F8FAFC" stroke="#E2DACD" stroke-width="1"/><rect x="20" y="54" width="424" height="36" rx="8" fill="#235789" opacity="0.12"/><text x="36" y="77" font-size="12.5" font-weight="700" fill="#235789">常态健康上涨（Risk-On 共振）</text><text x="36" y="101" font-size="10.5" fill="#5C6B7A">资金做多意愿纯粹，期权看跌保护需求下降</text><text x="36" y="126" font-size="11" font-weight="700" fill="#162231">标普 500 指数</text><rect x="148" y="115" width="178" height="16" rx="4" fill="#EFECE6"/><rect x="148" y="115" width="144" height="16" rx="4" fill="#0D7A5F" opacity="0.88"/><text x="334" y="127" font-size="10.5" font-weight="700" fill="#0D7A5F">稳步上行 ↑</text><text x="36" y="160" font-size="11" font-weight="700" fill="#162231">VIX 恐慌指数</text><rect x="148" y="149" width="178" height="16" rx="4" fill="#EFECE6"/><rect x="148" y="149" width="49" height="16" rx="4" fill="#0D7A5F" opacity="0.88"/><text x="334" y="161" font-size="10.5" font-weight="700" fill="#0D7A5F">回落至 &lt;16 ↓</text><text x="36" y="194" font-size="11" font-weight="700" fill="#162231">10Y 美债利率</text><rect x="148" y="183" width="178" height="16" rx="4" fill="#EFECE6"/><rect x="148" y="183" width="79" height="16" rx="4" fill="#235789" opacity="0.88"/><text x="334" y="195" font-size="10.5" font-weight="700" fill="#235789">温和持稳 →</text><text x="36" y="228" font-size="11" font-weight="700" fill="#162231">机构对冲意愿</text><rect x="148" y="217" width="178" height="16" rx="4" fill="#EFECE6"/><rect x="148" y="217" width="44" height="16" rx="4" fill="#0D7A5F" opacity="0.88"/><text x="334" y="229" font-size="10.5" font-weight="700" fill="#0D7A5F">低（放心持仓）</text>
+  <text x="460" y="158" font-size="18" font-weight="700" text-anchor="middle" fill="#B5852A">VS</text>
+  <rect x="476" y="54" width="424" height="196" rx="8" fill="#FDF9F8" stroke="#E2DACD" stroke-width="1"/><rect x="476" y="54" width="424" height="36" rx="8" fill="#B83227" opacity="0.12"/><text x="492" y="77" font-size="12.5" font-weight="700" fill="#B83227">2026-11-27 真实盘面（高位钝化背离）</text><text x="492" y="101" font-size="10.5" fill="#5C6B7A">股指虽暴涨，但债市、波动率与黄金齐发警报</text><text x="492" y="126" font-size="11" font-weight="700" fill="#162231">标普 500 指数</text><rect x="604" y="115" width="178" height="16" rx="4" fill="#EFECE6"/><rect x="604" y="115" width="140" height="16" rx="4" fill="#0D7A5F" opacity="0.88"/><text x="790" y="127" font-size="10.5" font-weight="700" fill="#0D7A5F">+1.60% ↑</text><text x="492" y="160" font-size="11" font-weight="700" fill="#162231">VIX 恐慌指数</text><rect x="604" y="149" width="178" height="16" rx="4" fill="#EFECE6"/><rect x="604" y="149" width="154" height="16" rx="4" fill="#B83227" opacity="0.88"/><text x="790" y="161" font-size="10.5" font-weight="700" fill="#B83227">23.81 (0.00%!)</text><text x="492" y="194" font-size="11" font-weight="700" fill="#162231">10Y 美债利率</text><rect x="604" y="183" width="178" height="16" rx="4" fill="#EFECE6"/><rect x="604" y="183" width="161" height="16" rx="4" fill="#C27D1A" opacity="0.88"/><text x="790" y="195" font-size="10.5" font-weight="700" fill="#C27D1A">4.94% (+9bps)</text><text x="492" y="228" font-size="11" font-weight="700" fill="#162231">黄金避险买盘</text><rect x="604" y="217" width="178" height="16" rx="4" fill="#EFECE6"/><rect x="604" y="217" width="158" height="16" rx="4" fill="#C27D1A" opacity="0.88"/><text x="790" y="229" font-size="10.5" font-weight="700" fill="#C27D1A">+3.75% 飙升</text>
+
+  <rect x="20" y="262" width="880" height="34" rx="6" fill="#F6EFE0" stroke="#E3D2AA" stroke-width="1"/>
+  <text x="34" y="283" font-size="11.5" font-weight="700" fill="#0F243E">巨鳄实战准则：</text>
+  <text x="126" y="283" font-size="11.2" fill="#162231">当大盘暴涨但 VIX 拒绝回落且稳居 20 上方时，代表华尔街在用「买股票 + 同步买 Put 保险」博弈重大事件，切忌无保护盲目追高。</text>
+</svg></div>
+
+  <div class="lesson-steps">
+    <div class="step-box avoid-break">
+      <h4>① 底层机制与巨鳄视角拆解</h4>
+      <div>VIX（Cboe 波动率指数）并非情绪问卷，而是根据标普 500 未来 30 天虚值看涨与看跌期权的真实成交价格反推出来的「年化隐含波动率」。经验上，VIX &lt; 15 代表市场极度安逸，15–20 为常态，&gt; 20 进入高波动警戒区，&gt; 30 为恐慌区。通常股市上涨会带动 VIX 显著回落；一旦出现「指数大涨但 VIX 拒绝下跌甚至微涨」的背离，意味着做市商和大型对冲基金正在趁反弹逢低扫货看跌期权（Put），对未来 1–2 周内的重大事件风险定价极高。</div>
+    </div>
+    <div class="step-box avoid-break">
+      <h4>② 结合今日真实行情的实战映射</h4>
+      <div>完美对应 2026-11-27 黑五实盘：当天标普 500 大涨 +1.60%、纳指涨 +2.31%，但 VIX 却收盘持平在 23.81（涨跌幅 0.00%），同时 10 年期美债跳升至 4.94%、黄金暴涨 +3.75%。从第二层思维拆解，黑五反弹高度依赖假期低流动性与空头回补，而机构资金已把目光锁死在 12 月 4 日非农、黄仁勋参议院听证与 12 月 8–9 日 FOMC 加息风险上，因此拒绝撤下波动率防线。</div>
+    </div>
+    <div class="step-box avoid-break">
+      <h4>③ 实操纪律与 moomoo 看盘路径</h4>
+      <div>① 在 moomoo 顶部搜索栏输入「VIX」或「.VIX」进入波动率指数主页；② 点击 K 线图右上角「叠加对比」并添加「SPX（标普 500）」或「SPY」，一眼识别“股涨 VIX 不跌”的背离窗口；③ 切入 SPY「期权链 -&gt; 波动率分析」，对比近月（下周非农到期）与次月期权的隐含波动率（IV）——若近月 IV 显著高于远月（期限结构倒挂），说明市场正严阵以待短期剧震，实操中应控制杠杆、优先用有限亏损价差或保留现金/黄金对冲。</div>
+    </div>
+  </div>
+
+  <div class="quiz-box avoid-break">
+    <strong>💡 10 秒买方自测思考题：</strong>如果周一（11/30）美股继续小幅高开，但 VIX 反而从 23.81 逆势拉升至 25 以上，你会如何解读这波高开的可靠性？<br/>
+    <span style="color:#5C6B7A;font-size:8.2pt;"><strong>参考思路：</strong>典型「诱多/事件避险抢跑」信号——期权市场在为剧烈双向波动或向下破位加价投保，此时不宜追涨高 Beta 弱势股，应紧盯核心龙头证伪红线或等待周五非农落地后的波动率回落（IV Crush）窗口。</span>
+  </div>
+
+  <div class="footer-note">
+    <span>数据来源交叉核对：Reuters / Bloomberg / WSJ / CNBC / Yahoo Finance / moomoo 公开数据（缺失项标明“暂缺”，绝不编造）</span>
+    <span>客观买方投研分析 · 非具体买卖投资指令</span>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,182 @@
+{
+  "last_updated": "2026-12-01",
+  "last_us_trading_day": "2026-11-30",
+  "current_regime": {
+    "label": "4.93% 高利率 × 强美元 104.53 × AI 算力「去 GPU 化」扩散期",
+    "risk_appetite": "结构性修复（大盘连涨但 VIX 反升至 23.95）",
+    "macro_anchors": {
+      "us10y": "4.925%–4.94% (11/30 收盘持稳)",
+      "dxy": "104.53 (多月新高)",
+      "vix": "23.95 (+0.59%)",
+      "fed_pricing": "CME 定价 12/8-9 FOMC 加息 25bp 概率约 99%"
+    }
+  },
+  "leading_themes": [
+    {
+      "name": "AI存储与定制ASIC",
+      "status": "绝对领涨 · MU/AVGO共振",
+      "first_seen": "2026-11-27",
+      "rs_x": 105.8,
+      "rs_y": 105.6,
+      "prev_x": 104.6,
+      "prev_y": 105.2,
+      "leaders": ["MU ($686.71, +6.15%)", "AVGO ($326.80, +4.63%, 大摩新Top Pick)", "AMD ($431.35, +1.60%)"],
+      "laggards": ["NVDA (~$151, 约 +0.45%)"],
+      "thesis": "摩根士丹利将半导体首选从 NVDA 换马 AVGO（目标 $505），叠加黄仁勋 12/1–12/3 国会听证临近，资金持续涌向定制 ASIC 与高带宽存储。"
+    },
+    {
+      "name": "科技七巨头 (GOOGL/TSLA)",
+      "status": "分化上攻 · 谷歌领衔突围",
+      "first_seen": "2026-11-27",
+      "rs_x": 103.6,
+      "rs_y": 102.5,
+      "prev_x": 102.2,
+      "prev_y": 100.6,
+      "leaders": ["GOOGL (~$289–$292, +5.2%~+6.3%)", "TSLA (~$412, 约 +3.0%)", "AMZN (+1.48%)"],
+      "laggards": ["AAPL (约 -1.0%)", "MSFT (近乎平盘)"],
+      "thesis": "Google TPU 生态获华尔街背书引发补涨暴拉，TSLA 站稳 $400 延续弹性，七巨头内部由纯市值权重转向 TPU/AI 基础设施确定性分化。"
+    },
+    {
+      "name": "黄金与抗滞胀避险",
+      "status": "高位分歧 · 强美元压制回撤",
+      "first_seen": "2026-11-27",
+      "rs_x": 102.4,
+      "rs_y": 97.8,
+      "prev_x": 105.2,
+      "prev_y": 101.8,
+      "leaders": ["现货黄金 ($3,629.55, 约 -0.7%, 11月累跌 -6.3%)"],
+      "laggards": [],
+      "thesis": "DXY 攀升至 104.53 多月高位及加息定价 99% 压制零息黄金，录得连续第三个月月线收跌，短线步入高位分歧区。"
+    },
+    {
+      "name": "周期杠铃 (XLE/XLI/IWM)",
+      "status": "轮动换挡 · 能源接棒材料",
+      "first_seen": "2026-11-30",
+      "rs_x": 101.2,
+      "rs_y": 99.4,
+      "prev_x": 101.8,
+      "prev_y": 103.4,
+      "leaders": ["XLE ($62.41, +1.20%)", "XLI ($166.24, +0.41%)"],
+      "laggards": ["XLB ($51.93, -0.43%)", "IWM ($273.60, -0.07%)"],
+      "thesis": "上周暴涨的材料与小盘出现良性休整，传统能源 XLE 凭借高现金流与低估值接棒成为周一板块涨跌幅亚军。"
+    },
+    {
+      "name": "中概互联网 (KWEB)",
+      "status": "低位震荡 · 强美元+关税压制",
+      "first_seen": "2026-11-27",
+      "rs_x": 98.4,
+      "rs_y": 99.8,
+      "prev_x": 100.8,
+      "prev_y": 102.8,
+      "leaders": ["KWEB ($21.15–$22.11)"],
+      "laggards": [],
+      "thesis": "DXY 走强至 104.53 与美方 301 新关税预期继续压制离岸风险偏好，短线维持低位震荡。"
+    },
+    {
+      "name": "加密货币概念 (MSTR)",
+      "status": "深度承压 · MSCI剔除+破6万",
+      "first_seen": "2026-11-27",
+      "rs_x": 94.0,
+      "rs_y": 95.2,
+      "prev_x": 95.6,
+      "prev_y": 99.5,
+      "leaders": ["COIN (~$107–$108, Jefferies上调买入)"],
+      "laggards": ["MSTR ($79.38–$80.91)", "BTC (~$59,300, 11月跌23%)"],
+      "thesis": "MSCI 于 11/30 收盘正式剔除 MSTR 触发约 10 亿美元被动抛压，BTC 失守 $60k 创 2022 年中来最差单月。"
+    }
+  ],
+  "stage_leaders_watchlist": [
+    {
+      "ticker": "MU",
+      "theme": "AI存储硬件",
+      "entry_date": "2026-11-27",
+      "last_price": "$686.71",
+      "last_change": "+6.15%",
+      "status": "延续强化·主升领涨",
+      "bull_trigger": "继上周五 +7.60% 后再飙 +6.15%，高带宽存储量价景气成算力最硬共识",
+      "invalidation": "12/1 盘后 MRVL 财报证伪硬件链需求，或放量跌破 $645 缺口支撑"
+    },
+    {
+      "ticker": "AVGO",
+      "theme": "定制ASIC芯片",
+      "entry_date": "2026-11-30",
+      "last_price": "$326.80",
+      "last_change": "+4.63%",
+      "status": "延续强化·大摩首选",
+      "bull_trigger": "获摩根士丹利升级为半导体 Top Pick（目标 $505），Google TPU 订单能见度极高",
+      "invalidation": "美国无差别封锁全球芯片出口或跌回 11/27 起涨位 $312 下方"
+    },
+    {
+      "ticker": "GOOGL",
+      "theme": "科技七巨头/TPU生态",
+      "entry_date": "2026-12-01",
+      "last_price": "~$289–$292",
+      "last_change": "+5.2%~+6.3%",
+      "status": "新晋入池·领衔补涨",
+      "bull_trigger": "自研 TPU 算力生态获大摩背书 + 估值修复预期共振，单日领跑七巨头",
+      "invalidation": "10Y 美债破 5.0% 引发大科技普跌，或放量回吐周一全部阳线"
+    },
+    {
+      "ticker": "TSLA",
+      "theme": "七巨头/高Beta弹性",
+      "entry_date": "2026-11-27",
+      "last_price": "~$412",
+      "last_change": "约 +3.0%",
+      "status": "延续强化·突破站稳",
+      "bull_trigger": "站稳 $400 整数关口后向 $412 推进，受 SpaceX 潜在整合传闻与 AI 情绪提振",
+      "invalidation": "高利率冲击下快速跌破 $395 心理防线形成假突破"
+    },
+    {
+      "ticker": "XLE",
+      "theme": "顺周期轮动接力",
+      "entry_date": "2026-12-01",
+      "last_price": "$62.41",
+      "last_change": "+1.20%",
+      "status": "新晋观察·接棒材料",
+      "bull_trigger": "XOM/COP/EOG 逆势走强位居标普板块次席，受益于周期低估值防御轮动",
+      "invalidation": "WTI 原油有效跌破 $80 桶关口或 OPEC 释放超预期增产信号"
+    },
+    {
+      "ticker": "MSTR / NVDA",
+      "theme": "被动抛压与听证分化",
+      "entry_date": "2026-11-30",
+      "last_price": "~$80 / ~$151",
+      "last_change": "承压 / +0.45%",
+      "status": "高位分歧/风险预警",
+      "bull_trigger": "NVDA 需 12/1–12/3 国会听证平稳落地；MSTR 需待 MSCI 剔除砸盘出清且 BTC 收复 $62k",
+      "invalidation": "（弱势延续信号）MSTR 随 BTC 失守 $58,000 加速寻底；NVDA 跌破 $146"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-11-29",
+      "us_trading_day": "2026-11-27",
+      "spx": 7297.49,
+      "spx_chg": "+1.60%",
+      "us10y": "4.94%",
+      "vix": 23.81,
+      "top_sector": "信息技术 (+2.8%)",
+      "regime": "高利率鹰派再定价 × AI算力剧烈分化期"
+    },
+    {
+      "date": "2026-11-30",
+      "us_trading_day": "2026-11-27 (11/30盘前)",
+      "spx": 7297.49,
+      "spx_chg": "+1.60% (期指+0.5%)",
+      "us10y": "4.93%",
+      "vix": 23.57,
+      "top_sector": "XLK (+2.80%) / 周领涨 XLB (+7.92%)",
+      "regime": "4.93% 高利率紧箍咒 × AI 算力去中心化与周期杠铃轮动"
+    },
+    {
+      "date": "2026-12-01",
+      "us_trading_day": "2026-11-30",
+      "spx": 7344.73,
+      "spx_chg": "+0.65%",
+      "us10y": "4.93%",
+      "vix": 23.95,
+      "top_sector": "XLK (+1.33%) / XLE (+1.20%)",
+      "regime": "4.93% 高利率 × 强美元 104.53 × AI 算力「去 GPU 化」扩散期"
+    }
+  ]
+}
