@@ -1,31 +1,36 @@
 #!/usr/bin/env python3
 """
-One-click daily publishing helper:
+One-click daily publishing & self-evolution deploy helper for 股神成长日记:
 1. Syncs all data/*-brief.json + curriculum.json + market_regime_tracker.json -> web bundle.
-2. Optionally renders A4 PDF if --with-pdf <brief_json> is given.
-3. Builds web/dist to verify zero TypeScript/Vite errors.
-4. Optionally commits and pushes to GitHub main (--push) to trigger GitHub Pages auto-deploy.
+2. Optionally renders A4 PDF silently if --with-pdf <brief_json> is given.
+3. Builds web/dist (tsc + vite build) to verify zero TypeScript/Vite errors before pushing.
+4. Optionally commits and pushes to GitHub main (--push) non-interactively to trigger GitHub Pages auto-deploy.
 """
 
 import argparse
+import datetime
 import os
 import subprocess
 import sys
 from pathlib import Path
 
 
-def run(cmd, cwd):
+def run(cmd, cwd, extra_env=None):
     print(f"[run] {' '.join(cmd)}")
-    res = subprocess.run(cmd, cwd=cwd)
+    env = os.environ.copy()
+    if extra_env:
+        env.update(extra_env)
+    res = subprocess.run(cmd, cwd=cwd, env=env)
     if res.returncode != 0:
         sys.exit(res.returncode)
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--with-pdf", help="Optional brief JSON path to also render PDF")
+    parser.add_argument("--with-pdf", help="Optional brief JSON path to also render silent PDF archive")
     parser.add_argument("--skip-build", action="store_true", help="Skip Vite production build")
     parser.add_argument("--push", action="store_true", help="Git commit & push to trigger GitHub Pages")
+    parser.add_argument("--message", help="Custom git commit message")
     args = parser.parse_args()
 
     base_dir = Path(__file__).resolve().parent.parent
@@ -42,13 +47,21 @@ def main():
         run([npm_bin, "run", "build"], cwd=web_dir)
 
     if args.push:
-        run(["git", "add", "data", "engine", "web/src/data/generated"], cwd=base_dir)
+        stage_paths = ["data", "engine", "web/src", "web/public", "web/index.html", "README.md"]
+        existing = [p for p in stage_paths if (base_dir / p).exists()]
+        run(["git", "add", *existing], cwd=base_dir)
         status = subprocess.run(
             ["git", "status", "--porcelain"], cwd=base_dir, capture_output=True, text=True
         )
         if status.stdout.strip():
-            run(["git", "commit", "-m", "chore: publish daily US stock brief"], cwd=base_dir)
-            run(["git", "push", "origin", "main"], cwd=base_dir)
+            today = datetime.date.today().isoformat()
+            msg = args.message or f"feat(daily): publish {today} 股神成长日记 & interactive evolution"
+            run(["git", "commit", "-m", msg], cwd=base_dir)
+            run(
+                ["git", "push", "origin", "main"],
+                cwd=base_dir,
+                extra_env={"GIT_TERMINAL_PROMPT": "0", "GCM_INTERACTIVE": "never"},
+            )
         else:
             print("[info] No changes to commit.")
 
