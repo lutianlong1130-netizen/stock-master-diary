@@ -663,6 +663,159 @@ export const GenericConceptCompare: React.FC<{ concept: Chart4Concept }> = ({ co
   )
 }
 
+/* ============================================================
+   LAB 05: Quant Position Sizing & Dual-Momentum Sandbox (L31-L35)
+   ============================================================ */
+export const QuantMechanismLab: React.FC<{ lessonId: string }> = ({ lessonId }) => {
+  const [qqqVol, setQqqVol] = useState(31.6)
+  const [gldVol, setGldVol] = useState(16.0)
+  const [targetVol, setTargetVol] = useState(15)
+  const [qqqMom, setQqqMom] = useState(12.5)
+  const [gldMom, setGldMom] = useState(8.2)
+  const [corr, setCorr] = useState(0.25)
+
+  const qqqEligible = qqqMom > 0
+  const gldEligible = gldMom > 0
+
+  let wQqq = 0
+  let wGld = 0
+  let wShy = 1
+  let estVol = 0
+  let scale = 1
+
+  if (qqqEligible && gldEligible) {
+    const invQ = 1 / Math.max(qqqVol, 1)
+    const invG = 1 / Math.max(gldVol, 1)
+    const rawQ = invQ / (invQ + invG)
+    const rawG = invG / (invQ + invG)
+    const vQ = qqqVol / 100
+    const vG = gldVol / 100
+    estVol = Math.sqrt(
+      Math.max(0, rawQ * rawQ * vQ * vQ + rawG * rawG * vG * vG + 2 * corr * rawQ * rawG * vQ * vG)
+    )
+    scale = Math.min(1, (targetVol / 100) / Math.max(estVol, 0.01))
+    wQqq = rawQ * scale
+    wGld = rawG * scale
+    wShy = Math.max(0, 1 - wQqq - wGld)
+  } else if (qqqEligible || gldEligible) {
+    const activeVol = (qqqEligible ? qqqVol : gldVol) / 100
+    estVol = activeVol
+    scale = Math.min(1, (targetVol / 100) / Math.max(activeVol, 0.01))
+    if (qqqEligible) wQqq = scale
+    else wGld = scale
+    wShy = Math.max(0, 1 - scale)
+  }
+
+  return (
+    <div className="editorial-card rounded-2xl p-4 sm:p-5 space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span className="rounded-md px-2 py-0.5 text-[10px] font-bold uppercase" style={{ background: 'var(--gold-soft)', color: 'var(--gold)' }}>
+            Interactive Quant Lab · {lessonId}
+          </span>
+          <h4 className="text-sm sm:text-base font-bold mt-1 mb-0" style={{ color: 'var(--ink-navy)' }}>
+            双动量滤网 + 反波动率加权 + 目标波动率自动泊车（SHY）模拟器
+          </h4>
+        </div>
+        <button
+          onClick={() => {
+            setQqqVol(31.6)
+            setGldVol(16.0)
+            setTargetVol(15)
+            setQqqMom(12.5)
+            setGldMom(8.2)
+            setCorr(0.25)
+          }}
+          className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold cursor-pointer"
+          style={{ background: 'var(--bg-subtle)', color: 'var(--ink-muted)' }}
+        >
+          <RotateCcw className="w-3 h-3" /> 重置示例
+        </button>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+        <div className="md:col-span-6 space-y-2.5">
+          <div className="rounded-xl p-3 space-y-2" style={{ background: 'var(--bg-subtle)' }}>
+            <div className="flex justify-between text-xs">
+              <span>QQQ 复合动量得分（绝对滤网 &gt; 0）</span>
+              <span className="font-mono-num font-bold" style={{ color: qqqMom > 0 ? 'var(--bull)' : 'var(--bear)' }}>
+                {qqqMom >= 0 ? `+${qqqMom.toFixed(1)}%` : `${qqqMom.toFixed(1)}%`}
+              </span>
+            </div>
+            <input type="range" min={-20} max={25} step={0.5} value={qqqMom} onChange={(e) => setQqqMom(parseFloat(e.target.value))} className="apex-slider" />
+
+            <div className="flex justify-between text-xs pt-1">
+              <span>QQQ 60日年化波动率 (σ)</span>
+              <span className="font-mono-num font-bold" style={{ color: 'var(--info)' }}>{qqqVol.toFixed(1)}%</span>
+            </div>
+            <input type="range" min={10} max={45} step={0.5} value={qqqVol} onChange={(e) => setQqqVol(parseFloat(e.target.value))} className="apex-slider" />
+          </div>
+
+          <div className="rounded-xl p-3 space-y-2" style={{ background: 'var(--bg-subtle)' }}>
+            <div className="flex justify-between text-xs">
+              <span>GLD 复合动量得分（绝对滤网 &gt; 0）</span>
+              <span className="font-mono-num font-bold" style={{ color: gldMom > 0 ? 'var(--bull)' : 'var(--bear)' }}>
+                {gldMom >= 0 ? `+${gldMom.toFixed(1)}%` : `${gldMom.toFixed(1)}%`}
+              </span>
+            </div>
+            <input type="range" min={-20} max={25} step={0.5} value={gldMom} onChange={(e) => setGldMom(parseFloat(e.target.value))} className="apex-slider" />
+
+            <div className="flex justify-between text-xs pt-1">
+              <span>目标波动率封顶上限 / 相关性 (ρ={corr.toFixed(2)})</span>
+              <span className="font-mono-num font-bold" style={{ color: 'var(--gold)' }}>{targetVol}%</span>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              <input type="range" min={8} max={25} step={1} value={targetVol} onChange={(e) => setTargetVol(parseInt(e.target.value, 10))} className="apex-slider" />
+              <input type="range" min={-0.4} max={0.8} step={0.05} value={corr} onChange={(e) => setCorr(parseFloat(e.target.value))} className="apex-slider" />
+            </div>
+          </div>
+        </div>
+
+        <div className="md:col-span-6 space-y-3">
+          <div className="rounded-2xl p-4 space-y-3" style={{ background: 'var(--bg-subtle)' }}>
+            <div className="flex justify-between text-xs">
+              <span style={{ color: 'var(--ink-muted)' }}>预估组合波动率 / 缩放系数 scale</span>
+              <span className="font-mono-num font-bold" style={{ color: 'var(--ink-navy)' }}>
+                {(estVol * 100).toFixed(1)}% / {scale.toFixed(2)}x
+              </span>
+            </div>
+
+            {[
+              { label: 'QQQ（进攻矛）', w: wQqq, color: '#1A73E8' },
+              { label: 'GLD（黄金盾）', w: wGld, color: '#E0B45A' },
+              { label: 'SHY（短债现金余粮）', w: wShy, color: '#64748B' },
+            ].map((row) => (
+              <div key={row.label}>
+                <div className="flex justify-between text-xs mb-1">
+                  <span className="font-semibold">{row.label}</span>
+                  <span className="font-mono-num font-bold">{(row.w * 100).toFixed(1)}%</span>
+                </div>
+                <div className="h-2.5 rounded-full overflow-hidden bg-slate-400/20">
+                  <motion.div
+                    animate={{ width: `${Math.max(2, row.w * 100)}%` }}
+                    transition={{ type: 'spring', stiffness: 150, damping: 20 }}
+                    className="h-full rounded-full"
+                    style={{ background: row.color }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="rounded-xl p-3 text-xs leading-relaxed" style={{ background: 'var(--gold-soft)', border: '1px solid var(--gold-border)' }}>
+            <strong style={{ color: 'var(--gold)' }}>数学直觉：</strong>
+            {!qqqEligible && !gldEligible
+              ? '两者动量均跌破 0%，绝对动量滤网直接一票否决，100% 泊入 SHY 短债避险！'
+              : wShy > 0.02
+                ? `由于未缩放组合波动 (${(estVol * 100).toFixed(1)}%) 超过 ${targetVol}% 上限，系统自动缩放 ${scale.toFixed(2)} 倍并将 ${(wShy * 100).toFixed(1)}% 资金转入 SHY。`
+                : '当前组合波动处于目标上限之内，按 1/σ 反波动率均衡满仓进攻。'}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export const LessonSandboxDispatcher: React.FC<{
   lessonId: string
   fallbackConcept?: Chart4Concept
@@ -671,6 +824,7 @@ export const LessonSandboxDispatcher: React.FC<{
   if (lessonId === 'L02') return <DurationLab />
   if (lessonId === 'L03') return <DxySeesawLab />
   if (['L21', 'L22', 'L23', 'L24', 'L25'].includes(lessonId)) return <OptionPayoffLab />
+  if (['L31', 'L32', 'L33', 'L34', 'L35'].includes(lessonId)) return <QuantMechanismLab lessonId={lessonId} />
   if (fallbackConcept) return <GenericConceptCompare concept={fallbackConcept} />
   return <DxySeesawLab />
 }

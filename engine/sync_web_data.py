@@ -28,19 +28,25 @@ def main():
 
     curriculum_path = engine_dir / "curriculum.json"
     tracker_path = engine_dir / "market_regime_tracker.json"
+    quant_snapshot_path = data_dir / "quant" / "quant_snapshot.json"
+    quant_prices_path = data_dir / "quant" / "prices_daily.json"
 
     curriculum = json.loads(curriculum_path.read_text(encoding="utf-8")) if curriculum_path.exists() else {}
     tracker = json.loads(tracker_path.read_text(encoding="utf-8")) if tracker_path.exists() else {}
+    quant = json.loads(quant_snapshot_path.read_text(encoding="utf-8")) if quant_snapshot_path.exists() else None
+    quant_prices = json.loads(quant_prices_path.read_text(encoding="utf-8")) if quant_prices_path.exists() else None
 
     bundle = {
         "generated_at": briefs[0].get("meta", {}).get("local_date", "") if briefs else "",
         "briefs": briefs,
         "curriculum": curriculum,
         "tracker": tracker,
+        "quant": quant,
+        "quant_prices": quant_prices,
     }
 
     out_path = out_dir / "bundle.json"
-    out_path.write_text(json.dumps(bundle, ensure_ascii=False, indent=2), encoding="utf-8")
+    out_path.write_text(json.dumps(bundle, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(
         json.dumps(
             {

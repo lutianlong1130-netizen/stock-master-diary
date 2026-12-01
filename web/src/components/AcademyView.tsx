@@ -9,7 +9,8 @@ import {
   Lock,
   Sparkles,
 } from 'lucide-react'
-import { BriefData, CurriculumData } from '../types'
+import { BriefData, Chart4Concept, CurriculumData, DailyLesson } from '../types'
+import { QUANT_LESSONS } from '../data/quantLessons'
 import { GlossaryText } from './GlossaryText'
 import {
   GenericConceptCompare,
@@ -24,6 +25,15 @@ interface AcademyViewProps {
   onSelectLesson: (id: string) => void
 }
 
+interface UnlockedLessonRecord {
+  id: string
+  badge: string
+  dateLabel: string
+  lesson: DailyLesson
+  conceptCompare?: Chart4Concept
+  showConceptCompare: boolean
+}
+
 export const AcademyView: React.FC<AcademyViewProps> = ({
   briefs,
   curriculum,
@@ -33,12 +43,30 @@ export const AcademyView: React.FC<AcademyViewProps> = ({
   const [quizRevealed, setQuizRevealed] = useState(false)
   const [showOptionPreview, setShowOptionPreview] = useState(false)
 
-  const completedMap = useMemo(() => {
-    const map = new Map<string, BriefData>()
+  const unlockedMap = useMemo(() => {
+    const map = new Map<string, UnlockedLessonRecord>()
     for (const b of briefs) {
       if (b.daily_lesson?.lesson_id) {
-        map.set(b.daily_lesson.lesson_id, b)
+        const lid = b.daily_lesson.lesson_id
+        map.set(lid, {
+          id: lid,
+          badge: `${lid} · ${b.meta.local_date.slice(5)}`,
+          dateLabel: b.meta.us_date,
+          lesson: b.daily_lesson,
+          conceptCompare: b.chart4_concept,
+          showConceptCompare: ['L01', 'L02', 'L03'].includes(lid),
+        })
       }
+    }
+    for (const [lid, qEntry] of Object.entries(QUANT_LESSONS)) {
+      map.set(lid, {
+        id: lid,
+        badge: `${lid} · 量化`,
+        dateLabel: '2015–2026 实盘数据',
+        lesson: qEntry.lesson,
+        conceptCompare: qEntry.conceptCompare,
+        showConceptCompare: true,
+      })
     }
     return map
   }, [briefs])
@@ -51,12 +79,12 @@ export const AcademyView: React.FC<AcademyViewProps> = ({
     [curriculum]
   )
 
-  const activeBrief = completedMap.get(selectedLessonId)
+  const activeRecord = unlockedMap.get(selectedLessonId)
   const activeSyllabus =
     allLessonsFlat.find((l) => l.id === selectedLessonId) ?? allLessonsFlat[0]
 
-  const completedCount = curriculum.completed_lessons?.length ?? completedMap.size
-  const totalCount = allLessonsFlat.length || 30
+  const completedCount = unlockedMap.size
+  const totalCount = allLessonsFlat.length || 35
   const progressPct = Math.round((completedCount / totalCount) * 100)
 
   const handleSelect = (id: string) => {
@@ -85,7 +113,7 @@ export const AcademyView: React.FC<AcademyViewProps> = ({
         </div>
 
         <h2 className="font-serif-editorial text-xl sm:text-2xl font-bold m-0 mb-3 text-white">
-          {activeBrief?.daily_lesson.title ?? activeSyllabus?.title}
+          {activeRecord?.lesson.title ?? activeSyllabus?.title}
         </h2>
 
         <div className="h-2 rounded-full bg-white/15 overflow-hidden">
@@ -100,9 +128,9 @@ export const AcademyView: React.FC<AcademyViewProps> = ({
 
         {/* Unlocked Lesson Quick Switcher */}
         <div className="mt-4 flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-          {Array.from(completedMap.entries())
+          {Array.from(unlockedMap.entries())
             .sort(([a], [b]) => b.localeCompare(a))
-            .map(([lid, b]) => {
+            .map(([lid, rec]) => {
               const active = lid === selectedLessonId
               return (
                 <button
@@ -115,7 +143,7 @@ export const AcademyView: React.FC<AcademyViewProps> = ({
                   }}
                 >
                   <CheckCircle2 className="w-3.5 h-3.5" />
-                  {lid} · {b.meta.local_date.slice(5)}
+                  {rec.badge}
                 </button>
               )
             })}
@@ -134,15 +162,15 @@ export const AcademyView: React.FC<AcademyViewProps> = ({
       ) : (
         <LessonSandboxDispatcher
           lessonId={selectedLessonId}
-          fallbackConcept={activeBrief?.chart4_concept}
+          fallbackConcept={activeRecord?.conceptCompare}
         />
       )}
 
       {/* Active Unlocked Lesson Deep Dive */}
-      {activeBrief ? (
+      {activeRecord ? (
         <div className="space-y-4">
-          {['L01', 'L02', 'L03'].includes(selectedLessonId) && (
-            <GenericConceptCompare concept={activeBrief.chart4_concept} />
+          {activeRecord.showConceptCompare && activeRecord.conceptCompare && (
+            <GenericConceptCompare concept={activeRecord.conceptCompare} />
           )}
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
@@ -151,26 +179,26 @@ export const AcademyView: React.FC<AcademyViewProps> = ({
                 ① 底层机制与巨鳄视角拆解
               </div>
               <p className="text-xs sm:text-[13px] leading-relaxed m-0">
-                <GlossaryText text={activeBrief.daily_lesson.concept} />
+                <GlossaryText text={activeRecord.lesson.concept} />
               </p>
             </div>
 
             <div className="editorial-card rounded-2xl p-4">
               <div className="text-xs font-bold mb-2" style={{ color: 'var(--bull)' }}>
-                ② 结合真实行情的实战映射（{activeBrief.meta.us_date}）
+                ② 结合真实行情的实战映射（{activeRecord.dateLabel}）
               </div>
               <p className="text-xs sm:text-[13px] leading-relaxed m-0">
-                <GlossaryText text={activeBrief.daily_lesson.live_mapping} />
+                <GlossaryText text={activeRecord.lesson.live_mapping} />
               </p>
             </div>
 
             <div className="editorial-card rounded-2xl p-4">
               <div className="text-xs font-bold mb-2 flex items-center gap-1" style={{ color: 'var(--info)' }}>
                 <Compass className="w-3.5 h-3.5" />
-                ③ 实操纪律与 moomoo 看盘路径
+                ③ 实操纪律与操作路径
               </div>
               <p className="text-xs sm:text-[13px] leading-relaxed m-0">
-                <GlossaryText text={activeBrief.daily_lesson.moomoo_guide} />
+                <GlossaryText text={activeRecord.lesson.moomoo_guide} />
               </p>
             </div>
           </div>
@@ -192,7 +220,7 @@ export const AcademyView: React.FC<AcademyViewProps> = ({
                     10 秒买方自测思考题
                   </div>
                   <p className="text-sm font-bold leading-relaxed m-0" style={{ color: 'var(--ink-navy)' }}>
-                    <GlossaryText text={activeBrief.daily_lesson.quiz} />
+                    <GlossaryText text={activeRecord.lesson.quiz} />
                   </p>
                 </div>
               </div>
@@ -222,7 +250,7 @@ export const AcademyView: React.FC<AcademyViewProps> = ({
                     <span className="font-bold mr-1" style={{ color: 'var(--bull)' }}>
                       ✓ 参考思路：
                     </span>
-                    <GlossaryText text={activeBrief.daily_lesson.quiz_hint} />
+                    <GlossaryText text={activeRecord.lesson.quiz_hint} />
                   </div>
                 </motion.div>
               )}
@@ -249,10 +277,10 @@ export const AcademyView: React.FC<AcademyViewProps> = ({
         </div>
       )}
 
-      {/* Full 6-Module / 30-Lesson Roadmap */}
+      {/* Full 7-Module / 35-Lesson Roadmap */}
       <section className="space-y-3">
         <h3 className="text-base font-bold m-0" style={{ color: 'var(--ink-navy)' }}>
-          30 课系统化买方课程地图
+          {totalCount} 课系统化买方与量化课程地图
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           {curriculum.modules.map((mod) => (
@@ -262,7 +290,7 @@ export const AcademyView: React.FC<AcademyViewProps> = ({
               </div>
               <div className="space-y-1.5">
                 {mod.lessons.map((l) => {
-                  const unlocked = completedMap.has(l.id)
+                  const unlocked = unlockedMap.has(l.id)
                   const isCurrent = l.id === selectedLessonId
                   return (
                     <button

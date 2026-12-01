@@ -4,6 +4,7 @@ import {
   Archive,
   BookOpen,
   Compass,
+  Cpu,
   GraduationCap,
   Lock,
   Moon,
@@ -17,6 +18,7 @@ import { GlossaryProvider, useGlossary } from './components/GlossaryContext'
 import { GlossaryOverlay } from './components/GlossaryDrawer'
 import { BriefView } from './components/BriefView'
 import { RadarView } from './components/RadarView'
+import { QuantView } from './components/QuantView'
 import { AcademyView } from './components/AcademyView'
 import { ArchiveView } from './components/ArchiveView'
 
@@ -25,6 +27,7 @@ const bundle = rawBundle as unknown as AppBundle
 const TABS: Array<{ key: TabKey; label: string; icon: React.ComponentType<{ className?: string }> }> = [
   { key: 'brief', label: '早报', icon: Newspaper },
   { key: 'radar', label: '轮动', icon: Compass },
+  { key: 'quant', label: '量化', icon: Cpu },
   { key: 'academy', label: '学院', icon: GraduationCap },
   { key: 'archive', label: '归档', icon: Archive },
 ]
@@ -38,6 +41,7 @@ function ShellContent({
   setSelectedDate,
   selectedLessonId,
   setSelectedLessonId,
+  onJumpToLesson,
   onOpenPinModal,
   hasPin,
 }: {
@@ -49,6 +53,7 @@ function ShellContent({
   setSelectedDate: (d: string) => void
   selectedLessonId: string
   setSelectedLessonId: (id: string) => void
+  onJumpToLesson: (id: string) => void
   onOpenPinModal: () => void
   hasPin: boolean
 }) {
@@ -212,6 +217,15 @@ function ShellContent({
           {activeTab === 'radar' && currentBrief && (
             <RadarView brief={currentBrief} allBriefsAsc={briefsAsc} />
           )}
+          {activeTab === 'quant' && (
+            <QuantView
+              quant={bundle.quant}
+              prices={bundle.quant_prices}
+              latestBrief={briefs[0]}
+              tracker={bundle.tracker}
+              onJumpToLesson={onJumpToLesson}
+            />
+          )}
           {activeTab === 'academy' && (
             <AcademyView
               briefs={briefs}
@@ -242,7 +256,7 @@ function ShellContent({
           borderColor: 'var(--surface-border)',
         }}
       >
-        <div className="grid grid-cols-4 gap-1">
+        <div className="grid grid-cols-5 gap-1">
           {TABS.map((t) => {
             const Icon = t.icon
             const active = activeTab === t.key
@@ -361,6 +375,7 @@ export default function App() {
         setSelectedDate={setSelectedDate}
         selectedLessonId={selectedLessonId}
         setSelectedLessonId={setSelectedLessonId}
+        onJumpToLesson={handleJumpToLesson}
         onOpenPinModal={() => {
           setNewPin(storedPin)
           setPinModalOpen(true)

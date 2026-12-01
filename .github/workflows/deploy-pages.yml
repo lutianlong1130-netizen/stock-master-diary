@@ -3,10 +3,13 @@ name: Deploy 股神成长日记 to GitHub Pages
 on:
   push:
     branches: ["main"]
+  schedule:
+    # Runs Mon–Fri at 21:45 UTC (after US market close year-round; ~07:45/08:45 Sydney Tue–Sat)
+    - cron: "45 21 * * 1-5"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -20,12 +23,28 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: true
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Refresh Quant Data (Scheduled / Manual)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python engine/quant_engine.py || python engine/quant_engine.py --offline
       - name: Sync Brief Data
         run: python engine/sync_web_data.py
+      - name: Commit Refreshed Quant Snapshot
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/quant web/src/data/generated/bundle.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(quant): auto-refresh daily US ETF signals & backtest"
+            git pull --rebase origin main || true
+            git push origin HEAD:main
+          fi
       - name: Setup Node
         uses: actions/setup-node@v4
         with:

@@ -28,6 +28,7 @@ def run(cmd, cwd, extra_env=None):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--with-pdf", help="Optional brief JSON path to also render silent PDF archive")
+    parser.add_argument("--skip-quant", action="store_true", help="Skip refreshing Yahoo Finance quant data")
     parser.add_argument("--skip-build", action="store_true", help="Skip Vite production build")
     parser.add_argument("--push", action="store_true", help="Git commit & push to trigger GitHub Pages")
     parser.add_argument("--message", help="Custom git commit message")
@@ -36,6 +37,12 @@ def main():
     base_dir = Path(__file__).resolve().parent.parent
     engine_dir = base_dir / "engine"
     web_dir = base_dir / "web"
+
+    if not args.skip_quant:
+        quant_res = subprocess.run([sys.executable, str(engine_dir / "quant_engine.py")], cwd=base_dir)
+        if quant_res.returncode != 0:
+            print("[warn] Online quant refresh failed; retrying with --offline cache...")
+            run([sys.executable, str(engine_dir / "quant_engine.py"), "--offline"], cwd=base_dir)
 
     run([sys.executable, str(engine_dir / "sync_web_data.py")], cwd=base_dir)
 
@@ -47,7 +54,7 @@ def main():
         run([npm_bin, "run", "build"], cwd=web_dir)
 
     if args.push:
-        stage_paths = ["data", "engine", "web/src", "web/public", "web/index.html", "README.md"]
+        stage_paths = ["data", "engine", ".github/workflows", "web/src", "web/public", "web/index.html", "README.md"]
         existing = [p for p in stage_paths if (base_dir / p).exists()]
         run(["git", "add", *existing], cwd=base_dir)
         status = subprocess.run(

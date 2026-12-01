@@ -192,12 +192,142 @@ export interface TrackerData {
   history: TrackerHistory[]
 }
 
+export interface QuantPricesData {
+  generated_at: string
+  start_date: string
+  end_date: string
+  tickers: string[]
+  dates: string[]
+  prices: Record<string, number[]>
+}
+
+export interface QuantMetrics {
+  total_return: number
+  cagr: number
+  ann_vol: number
+  sharpe: number
+  sortino: number
+  max_dd: number
+  calmar: number
+  monthly_win_rate: number
+  ann_turnover: number
+}
+
+export interface QuantHeatmapCell {
+  long_mom: number
+  short_mom: number
+  kill_switch_dd: number
+  sharpe: number
+  cagr: number
+  max_dd: number
+  calmar: number
+  kill_switch_triggers: number
+}
+
+export interface QuantSignalAsset {
+  ticker: string
+  price: number
+  mom_3m: number
+  mom_6m: number
+  mom_score: number
+  ann_vol: number
+  target_weight: number
+  selected: boolean
+  reason: string
+}
+
+export interface QuantKillSwitchEvent {
+  trigger_date: string
+  recent_dd: number
+  exit_date: string | null
+  days_in_safety?: number
+}
+
+export interface QuantSnapshotData {
+  generated_at: string
+  data_range: {
+    fetch_start: string
+    backtest_start: string
+    end_date: string
+    total_fetch_days: number
+    backtest_days: number
+  }
+  default_config: {
+    risky_tickers: string[]
+    safe_ticker: string
+    top_k: number
+    short_mom: number
+    long_mom: number
+    vol_window: number
+    target_vol: number
+    kill_switch_dd: number
+    cooldown_days: number
+    fee_rate: number
+    use_kill_switch: boolean
+  }
+  summary_metrics: {
+    strategy: QuantMetrics
+    no_kill_switch: QuantMetrics
+    spy_benchmark: QuantMetrics
+  }
+  kill_switch_stats: {
+    triggers: number
+    safety_days: number
+    safety_ratio: number
+    events: QuantKillSwitchEvent[]
+  }
+  oos_validation: {
+    split_date: string
+    in_sample: {
+      range: string
+      strategy: QuantMetrics
+      spy: QuantMetrics
+    }
+    out_of_sample: {
+      range: string
+      strategy: QuantMetrics
+      spy: QuantMetrics
+    }
+  }
+  heatmap: {
+    long_mom_grid: number[]
+    ks_dd_grid: number[]
+    cells: QuantHeatmapCell[]
+  }
+  latest_signal: {
+    date: string
+    safety_mode: boolean
+    days_in_safety: number
+    recent_60d_dd: number
+    distance_to_kill_switch: number
+    spy_close: number
+    spy_sma50: number
+    spy_mom20: number
+    next_day_weights: Record<string, number>
+    assets: QuantSignalAsset[]
+  }
+  series: {
+    dates: string[]
+    tickers: string[]
+    equity: number[]
+    no_ks_equity: number[]
+    benchmark: number[]
+    drawdown: number[]
+    benchmark_drawdown: number[]
+    safety_mode: boolean[]
+    weights: number[][]
+  }
+  ai_committee_prompt: string
+}
+
 export interface AppBundle {
   generated_at: string
   briefs: BriefData[]
   curriculum: CurriculumData
   tracker: TrackerData
+  quant?: QuantSnapshotData | null
+  quant_prices?: QuantPricesData | null
 }
 
-export type TabKey = 'brief' | 'radar' | 'academy' | 'archive'
+export type TabKey = 'brief' | 'radar' | 'quant' | 'academy' | 'archive'
 export type ThemeMode = 'light' | 'dark'

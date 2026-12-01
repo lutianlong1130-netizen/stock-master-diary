@@ -10,7 +10,7 @@ export const GlossaryOverlay: React.FC = () => {
   const [query, setQuery] = useState('')
   const [cat, setCat] = useState<string>('全部')
 
-  const categories = ['全部', '宏观利率', '波动与衍生品', '交易策略', '科技与算力', '财务估值']
+  const categories = ['全部', '量化策略', '宏观利率', '波动与衍生品', '交易策略', '科技与算力', '财务估值']
 
   const filtered = useMemo(() => {
     return GLOSSARY_ENTRIES.filter((item) => {

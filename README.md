@@ -19,10 +19,14 @@
    - 持续打磨视觉微交互、图表体验或手机端阅读细节。
 5. **一键同步、构建并推送 GitHub Pages（手机 PWA 自动更新）**：
    ```bash
-   python engine/publish_daily.py --push
+   python engine/publish_daily.py --push          # 自动拉取最新 ETF 行情重算量化信号 + 同步早报并发布
+   python engine/quant_engine.py                  # 单独运行双动量+反波动率+熔断量化引擎并打印体检表
    # 如需同时静默归档 PDF：
    python engine/publish_daily.py --with-pdf data/YYYY-MM-DD-brief.json --push
    ```
+6. **「量化」个人终端（`量化` Tab + `学院 M7: L31–L35`）**：
+   - 将 `US_Quant_Backtest_V1.ipynb` 升级为零依赖 Python + 浏览器原生实时回测引擎，包含「今日信号 × 早报联动」「实时调参沙盘（含未来函数作弊对比）」「样本外盲测与 5×5 参数高原热力图」「单日解剖显微镜（Step A→D）」与「个人模拟盘调仓日记」。
+   - **云端全自动定时刷新**：GitHub Actions（`.github/workflows/deploy-pages.yml`）已配置每个美股交易日收盘后（周一至周五 `21:45 UTC`）自动抓取最新 ETF 行情、重算量化信号、提交快照并触发 GitHub Pages 手机 PWA 自动更新，也支持在 GitHub Actions 页面随时手动点击 `Run workflow`。
 6. **滚动更新档案**：
    - 更新 `engine/market_regime_tracker.json` 与 `engine/curriculum.json`。
 
