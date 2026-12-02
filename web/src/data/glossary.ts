@@ -410,6 +410,36 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     buySide: '换手率越高，交的佣金和买卖滑点越多；低频月调仓能帮你保住绝大部分账面 Alpha。',
     lessonId: 'L31',
   },
+  {
+    id: 'expectation-gap',
+    term: '预期差 / Price-in',
+    en: 'Expectation Gap / Priced-in',
+    aliases: ['预期差', 'Price-in', '已定价'],
+    category: '宏观利率',
+    plain: '市场股价早就把“大家都知道的好消息或坏消息”提前算进去了，真正推动涨跌的是公布结果比预期更狠还是更软。',
+    buySide: '例如 12 月加息 99% 已 Price-in 后，强劲的 ISM 55.4 反而变成“强增长利好”推升股市。',
+    lessonId: 'L04',
+  },
+  {
+    id: 'sell-the-news',
+    term: '买预期、卖事实',
+    en: 'Buy the Rumor, Sell the News',
+    aliases: ['买预期、卖事实', '卖事实', 'Sell the News'],
+    category: '交易策略',
+    plain: '财报或利好公布前资金提前抢跑拉高股价，等利好真正兑现的一瞬间，先手资金集中兑现利润导致股价反跌。',
+    buySide: '如 MRVL 在 12/01 盘前暴涨 +6.03%，盘后交出 +52% 创纪录营收却回吐约 5%，切忌财报前重仓追高。',
+    lessonId: 'L11',
+  },
+  {
+    id: 'whisper-number',
+    term: '耳语预期（Whisper Number）',
+    en: 'Whisper Number',
+    aliases: ['Whisper Number', '耳语预期'],
+    category: '财务估值',
+    plain: '华尔街买方机构私下真正押注的“高标准门槛”，往往比公开挂在行情软件上的卖方一致预期高出一截。',
+    buySide: '财报数字仅比公开预期高 1 美分时，只要没打穿买方的耳语预期，照样会被大资金砸盘。',
+    lessonId: 'L11',
+  },
 ]
 
 export const GLOSSARY_BY_ID: Record<string, GlossaryEntry> = Object.fromEntries(

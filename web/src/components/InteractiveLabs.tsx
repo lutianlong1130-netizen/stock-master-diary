@@ -816,6 +816,182 @@ export const QuantMechanismLab: React.FC<{ lessonId: string }> = ({ lessonId }) 
   )
 }
 
+/* ============================================================
+   LAB 04B: Fed Expectation Gap Simulator (L04)
+   ============================================================ */
+export const FedExpectationLab: React.FC = () => {
+  const [surprise, setSurprise] = useState(6.0)
+  const [pricedIn, setPricedIn] = useState(99)
+
+  // Determine macro reaction regime
+  const unpricedHawkish = surprise > 2 && pricedIn < 75
+  const fullyPricedGrowth = surprise > 2 && pricedIn >= 75
+  const goldilocks = surprise >= -3 && surprise <= 2
+  const recessionFear = surprise < -3
+
+  const regime = fullyPricedGrowth
+    ? {
+        title: '剧本 B：好消息 = 强增长牛市（12/01 实盘！）',
+        color: 'var(--bull)',
+        desc: '由于加息预期已被充分定价（Price-in ≥ 75%），超预期数据不再制造额外加息恐慌，反而打消衰退担忧！10Y 美债冲高但 VIX 暴跌，工业/能源/AI 硬件大涨，长久期软件承压。',
+        yieldMove: +12,
+        hardwareMove: +2.3,
+        softwareMove: -2.1,
+        goldMove: -0.2,
+      }
+    : unpricedHawkish
+      ? {
+          title: '剧本 A：好消息变坏消息（二次通胀杀估值）',
+          color: 'var(--bear)',
+          desc: '市场原本没准备好加息，数据爆表直接逼出联储鹰派重定价！10Y 美债飙升冲击估值分母，长久期软件与高估值科技股、黄金同步承压。',
+          yieldMove: +18,
+          hardwareMove: -1.5,
+          softwareMove: -3.2,
+          goldMove: -1.8,
+        }
+      : recessionFear
+        ? {
+            title: '剧本 C：坏消息 = 衰退恐慌（避险模式）',
+            color: 'var(--warn)',
+            desc: '就业/PMI 跌穿预期，市场开始担心企业盈利崩塌而非降息红利，资金涌入美债与黄金避险，顺周期股票急跌。',
+            yieldMove: -16,
+            hardwareMove: -2.4,
+            softwareMove: -1.2,
+            goldMove: +2.1,
+          }
+        : {
+            title: '剧本 D：金发姑娘温和降温（股债双牛）',
+            color: 'var(--info)',
+            desc: '经济不冷不热恰好贴近预期，通胀压力缓解、美债收益率温和回落，对科技成长与黄金最为友好。',
+            yieldMove: -8,
+            hardwareMove: +1.6,
+            softwareMove: +1.8,
+            goldMove: +1.2,
+          }
+
+  return (
+    <div className="editorial-card rounded-2xl p-4 sm:p-5 space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span className="rounded-md px-2 py-0.5 text-[10px] font-bold uppercase" style={{ background: 'var(--gold-soft)', color: 'var(--gold)' }}>
+            Interactive Lab · L04（今日课程专属沙盘）
+          </span>
+          <h4 className="text-sm sm:text-base font-bold mt-1 mb-0" style={{ color: 'var(--ink-navy)' }}>
+            美联储「预期差交易法」沙盘：同一份强数据为何有时拉盘、有时砸盘？
+          </h4>
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          <button
+            onClick={() => {
+              setSurprise(6.0)
+              setPricedIn(99)
+            }}
+            className="rounded-lg px-2.5 py-1 text-[11px] font-semibold cursor-pointer"
+            style={{ background: 'var(--gold-soft)', color: 'var(--gold)' }}
+          >
+            12/01 实盘 (99%定价+ISM 55.4)
+          </button>
+          <button
+            onClick={() => {
+              setSurprise(7.5)
+              setPricedIn(45)
+            }}
+            className="rounded-lg px-2.5 py-1 text-[11px] font-semibold cursor-pointer"
+            style={{ background: 'var(--bg-subtle)', color: 'var(--ink-muted)' }}
+          >
+            未定价+非农爆表
+          </button>
+          <button
+            onClick={() => {
+              setSurprise(-0.5)
+              setPricedIn(70)
+            }}
+            className="rounded-lg px-2.5 py-1 text-[11px] font-semibold cursor-pointer"
+            style={{ background: 'var(--bg-subtle)', color: 'var(--ink-muted)' }}
+          >
+            温和金发姑娘
+          </button>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+        <div className="md:col-span-6 space-y-3">
+          <div className="rounded-xl p-3.5 space-y-2" style={{ background: 'var(--bg-subtle)' }}>
+            <div className="flex justify-between text-xs">
+              <span className="font-semibold">数据实际值 vs 市场一致预期（预期差）</span>
+              <span className="font-mono-num font-bold" style={{ color: surprise > 0 ? 'var(--bull)' : surprise < -2 ? 'var(--bear)' : 'var(--info)' }}>
+                {surprise >= 0 ? `+${surprise.toFixed(1)}` : surprise.toFixed(1)}（{surprise > 2 ? '强于预期' : surprise < -3 ? '显著爆冷' : '温和贴近'}）
+              </span>
+            </div>
+            <input
+              type="range"
+              min={-8}
+              max={10}
+              step={0.5}
+              value={surprise}
+              onChange={(e) => setSurprise(parseFloat(e.target.value))}
+              className="apex-slider"
+            />
+            <div className="flex justify-between font-mono-num text-[10px]" style={{ color: 'var(--ink-muted)' }}>
+              <span>-8 严重衰退</span>
+              <span>0 符合预期</span>
+              <span>+10 极度火热</span>
+            </div>
+          </div>
+
+          <div className="rounded-xl p-3.5 space-y-2" style={{ background: 'var(--bg-subtle)' }}>
+            <div className="flex justify-between text-xs">
+              <span className="font-semibold">CME 期货对加息的提前定价度（Price-in）</span>
+              <span className="font-mono-num font-bold" style={{ color: 'var(--gold)' }}>
+                {pricedIn}%
+              </span>
+            </div>
+            <input
+              type="range"
+              min={20}
+              max={100}
+              step={1}
+              value={pricedIn}
+              onChange={(e) => setPricedIn(parseInt(e.target.value, 10))}
+              className="apex-slider"
+            />
+            <div className="flex justify-between font-mono-num text-[10px]" style={{ color: 'var(--ink-muted)' }}>
+              <span>20% 毫无防备</span>
+              <span>65% 分歧区</span>
+              <span>99% 利空出尽</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="md:col-span-6 space-y-3">
+          <div className="rounded-xl p-3.5 text-xs leading-relaxed" style={{ background: 'var(--bg-subtle)', border: `1.5px solid ${regime.color}` }}>
+            <div className="font-bold text-sm mb-1" style={{ color: regime.color }}>
+              {regime.title}
+            </div>
+            <div>{regime.desc}</div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2 text-xs">
+            {[
+              { name: '10Y 美债波动', val: `${regime.yieldMove >= 0 ? '+' : ''}${regime.yieldMove} bps`, good: regime.yieldMove <= 0 },
+              { name: 'AI 硬件 / 工业', val: `${regime.hardwareMove >= 0 ? '+' : ''}${regime.hardwareMove.toFixed(1)}%`, good: regime.hardwareMove >= 0 },
+              { name: '长久期软件 (MSFT)', val: `${regime.softwareMove >= 0 ? '+' : ''}${regime.softwareMove.toFixed(1)}%`, good: regime.softwareMove >= 0 },
+              { name: '黄金 (GLD)', val: `${regime.goldMove >= 0 ? '+' : ''}${regime.goldMove.toFixed(1)}%`, good: regime.goldMove >= 0 },
+            ].map((item) => (
+              <div key={item.name} className="rounded-xl p-2.5 flex items-center justify-between" style={{ background: 'var(--bg-subtle)' }}>
+                <span style={{ color: 'var(--ink-muted)' }}>{item.name}</span>
+                <span className="font-mono-num font-bold" style={{ color: item.good ? 'var(--bull)' : 'var(--bear)' }}>
+                  {item.val}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export const LessonSandboxDispatcher: React.FC<{
   lessonId: string
   fallbackConcept?: Chart4Concept
@@ -823,6 +999,7 @@ export const LessonSandboxDispatcher: React.FC<{
   if (lessonId === 'L01') return <VixLab />
   if (lessonId === 'L02') return <DurationLab />
   if (lessonId === 'L03') return <DxySeesawLab />
+  if (lessonId === 'L04') return <FedExpectationLab />
   if (['L21', 'L22', 'L23', 'L24', 'L25'].includes(lessonId)) return <OptionPayoffLab />
   if (['L31', 'L32', 'L33', 'L34', 'L35'].includes(lessonId)) return <QuantMechanismLab lessonId={lessonId} />
   if (fallbackConcept) return <GenericConceptCompare concept={fallbackConcept} />

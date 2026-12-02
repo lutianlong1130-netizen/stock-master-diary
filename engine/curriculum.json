@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "current_lesson_index": 3,
+  "current_lesson_index": 4,
   "completed_lessons": [
     {
       "id": "L01",
@@ -16,6 +16,11 @@
       "id": "L03",
       "date": "2026-12-01",
       "title": "美元指数（DXY）、全球美元流动性与中概/黄金的跷跷板"
+    },
+    {
+      "id": "L04",
+      "date": "2026-12-02",
+      "title": "核心 PCE/非农数据与美联储「预期差交易法」"
     }
   ],
   "modules": [
