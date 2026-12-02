@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "current_lesson_index": 4,
+  "current_lesson_index": 5,
   "completed_lessons": [
     {
       "id": "L01",
@@ -21,6 +21,11 @@
       "id": "L04",
       "date": "2026-12-02",
       "title": "核心 PCE/非农数据与美联储「预期差交易法」"
+    },
+    {
+      "id": "L05",
+      "date": "2026-12-03",
+      "title": "升级版美林时钟：再通胀、滞胀与软着陆下的股债金油大类配比"
     }
   ],
   "modules": [

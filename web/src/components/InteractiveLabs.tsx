@@ -992,6 +992,267 @@ export const FedExpectationLab: React.FC = () => {
   )
 }
 
+/* ============================================================
+   LAB 05B: Upgraded Merrill Lynch Investment Clock (L05)
+   ============================================================ */
+export const MerrillClockLab: React.FC = () => {
+  // Default to 2026-12-02 live market signal: mild growth cooling + high inflation pressure (quasi-stagflation)
+  const [growth, setGrowth] = useState(-1.5)
+  const [inflation, setInflation] = useState(6.5)
+
+  const quadrant =
+    growth >= 0 && inflation < 0
+      ? {
+          id: 'recovery',
+          title: '复苏 / 软着陆（增长↑ × 通胀↓）',
+          color: 'var(--bull)',
+          alert: '金发姑娘窗口：盈利修复叠加贴现率回落，股债双牛最肥沃土壤。',
+          weights: [
+            { name: '成长与科技进攻 (QQQ/XLK)', pct: 50, color: '#1A73E8' },
+            { name: '长久期美债 (TLT)', pct: 25, color: '#10B981' },
+            { name: '黄金避险 (GLD)', pct: 10, color: '#E0B45A' },
+            { name: '能源大宗 (XLE)', pct: 5, color: '#F97316' },
+            { name: '短债现金 (SHY)', pct: 10, color: '#64748B' },
+          ],
+        }
+      : growth >= 0 && inflation >= 0
+        ? {
+            id: 'overheat',
+            title: '过热 / 再通胀（增长↑ × 通胀↑）',
+            color: 'var(--info)',
+            alert: '强经济压过强利率：工业、能源与 AI 硬件领涨，长债（TLT）遭抛售。',
+            weights: [
+              { name: '周期与硬核硬件 (XLI/AI芯片)', pct: 40, color: '#1A73E8' },
+              { name: '能源大宗 (XLE/USO)', pct: 28, color: '#F97316' },
+              { name: '黄金对冲 (GLD)', pct: 15, color: '#E0B45A' },
+              { name: '短债现金 (SHY)', pct: 12, color: '#64748B' },
+              { name: '长久期美债 (TLT)', pct: 5, color: '#EF4444' },
+            ],
+          }
+        : growth < 0 && inflation >= 0
+          ? {
+              id: 'stagflation',
+              title: '滞胀 / 准滞胀警报（增长↓ × 通胀↑）',
+              color: 'var(--warn)',
+              alert: '⚠️ 相关性突变预警：警惕「股债双杀」！黄金打破强美元压制飙升，防御医疗/能源抗跌。',
+              weights: [
+                { name: '黄金避险 (GLD)', pct: 32, color: '#E0B45A' },
+                { name: '能源与抗滞胀防御 (XLE/XLV)', pct: 33, color: '#10B981' },
+                { name: '短债现金防弹衣 (SHY)', pct: 25, color: '#64748B' },
+                { name: '高估值科技 (QQQ)', pct: 5, color: '#EF4444' },
+                { name: '长久期美债 (TLT)', pct: 5, color: '#EF4444' },
+              ],
+            }
+          : {
+              id: 'recession',
+              title: '衰退 / 通缩避险（增长↓ × 通胀↓）',
+              color: 'var(--bear)',
+              alert: '盈利下修但降息空间打开：长久期美债（TLT）与黄金成为最佳避风港。',
+              weights: [
+                { name: '长久期美债 (TLT)', pct: 42, color: '#10B981' },
+                { name: '黄金避险 (GLD)', pct: 25, color: '#E0B45A' },
+                { name: '短债现金 (SHY)', pct: 20, color: '#64748B' },
+                { name: '医疗必选防御 (XLV/XLP)', pct: 10, color: '#1A73E8' },
+                { name: '周期与高Beta股', pct: 3, color: '#EF4444' },
+              ],
+            }
+
+  // Map inflation [-10, +10] -> X [38, 282], growth [-10, +10] -> Y [202, 38]
+  const dotX = 160 + (inflation / 10) * 116
+  const dotY = 120 - (growth / 10) * 82
+
+  return (
+    <div className="editorial-card rounded-2xl p-4 sm:p-5 space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span className="rounded-md px-2 py-0.5 text-[10px] font-bold uppercase" style={{ background: 'var(--gold-soft)', color: 'var(--gold)' }}>
+            Interactive Lab · L05（今日课程专属沙盘）
+          </span>
+          <h4 className="text-sm sm:text-base font-bold mt-1 mb-0" style={{ color: 'var(--ink-navy)' }}>
+            升级版美林时钟互动罗盘：拖动增长与通胀，推演股债金油最优配比
+          </h4>
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          <button
+            onClick={() => {
+              setGrowth(-1.5)
+              setInflation(6.5)
+            }}
+            className="rounded-lg px-2.5 py-1 text-[11px] font-semibold cursor-pointer"
+            style={{ background: 'var(--gold-soft)', color: 'var(--gold)' }}
+          >
+            12/02 实盘 (准滞胀·油金齐涨)
+          </button>
+          <button
+            onClick={() => {
+              setGrowth(6.0)
+              setInflation(5.5)
+            }}
+            className="rounded-lg px-2.5 py-1 text-[11px] font-semibold cursor-pointer"
+            style={{ background: 'var(--bg-subtle)', color: 'var(--ink-muted)' }}
+          >
+            12/01 再通胀
+          </button>
+          <button
+            onClick={() => {
+              setGrowth(5.0)
+              setInflation(-4.0)
+            }}
+            className="rounded-lg px-2.5 py-1 text-[11px] font-semibold cursor-pointer"
+            style={{ background: 'var(--bg-subtle)', color: 'var(--ink-muted)' }}
+          >
+            软着陆复苏
+          </button>
+          <button
+            onClick={() => {
+              setGrowth(-6.5)
+              setInflation(-5.0)
+            }}
+            className="rounded-lg px-2.5 py-1 text-[11px] font-semibold cursor-pointer"
+            style={{ background: 'var(--bg-subtle)', color: 'var(--ink-muted)' }}
+          >
+            衰退通缩
+          </button>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+        {/* Left: SVG 4-Quadrant Merrill Clock */}
+        <div className="lg:col-span-6 rounded-2xl p-3.5" style={{ background: 'var(--bg-subtle)' }}>
+          <svg viewBox="0 0 320 240" className="w-full h-auto">
+            {/* Quadrant Tints */}
+            <rect x="28" y="24" width="132" height="96" rx="10" fill={quadrant.id === 'recovery' ? 'rgba(16,185,129,0.16)' : 'rgba(148,163,184,0.06)'} />
+            <rect x="160" y="24" width="132" height="96" rx="10" fill={quadrant.id === 'overheat' ? 'rgba(59,130,246,0.16)' : 'rgba(148,163,184,0.06)'} />
+            <rect x="160" y="120" width="132" height="96" rx="10" fill={quadrant.id === 'stagflation' ? 'rgba(245,158,11,0.18)' : 'rgba(148,163,184,0.06)'} />
+            <rect x="28" y="120" width="132" height="96" rx="10" fill={quadrant.id === 'recession' ? 'rgba(244,63,94,0.15)' : 'rgba(148,163,184,0.06)'} />
+
+            {/* Axes */}
+            <line x1="28" y1="120" x2="292" y2="120" stroke="var(--surface-border-strong)" strokeWidth="1.5" strokeDasharray="4,3" />
+            <line x1="160" y1="24" x2="160" y2="216" stroke="var(--surface-border-strong)" strokeWidth="1.5" strokeDasharray="4,3" />
+
+            {/* Labels */}
+            <text x="94" y="44" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--bull)">Ⅰ 复苏软着陆</text>
+            <text x="94" y="58" textAnchor="middle" fontSize="8.5" fill="var(--ink-muted)">股票 &gt; 债券</text>
+
+            <text x="226" y="44" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--info)">Ⅱ 过热再通胀</text>
+            <text x="226" y="58" textAnchor="middle" fontSize="8.5" fill="var(--ink-muted)">商品工业 &gt; 债券</text>
+
+            <text x="226" y="194" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--warn)">Ⅲ 滞胀警戒</text>
+            <text x="226" y="207" textAnchor="middle" fontSize="8.5" fill="var(--ink-muted)">黄金/现金/能源</text>
+
+            <text x="94" y="194" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--bear)">Ⅳ 衰退通缩</text>
+            <text x="94" y="207" textAnchor="middle" fontSize="8.5" fill="var(--ink-muted)">长债 TLT &gt; 股票</text>
+
+            <text x="160" y="15" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="var(--ink-muted)">经济增长 ↑</text>
+            <text x="160" y="232" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="var(--ink-muted)">经济增长 ↓</text>
+            <text x="296" y="116" textAnchor="end" fontSize="9" fontWeight="700" fill="var(--ink-muted)">通胀 ↑</text>
+            <text x="24" y="116" textAnchor="start" fontSize="9" fontWeight="700" fill="var(--ink-muted)">通胀 ↓</text>
+
+            {/* Vector Line & Animated Macro Dot */}
+            <motion.line
+              x1="160"
+              y1="120"
+              animate={{ x2: dotX, y2: dotY }}
+              transition={{ type: 'spring', stiffness: 130, damping: 18 }}
+              stroke={quadrant.color}
+              strokeWidth="2.5"
+              strokeLinecap="round"
+            />
+            <motion.circle
+              animate={{ cx: dotX, cy: dotY }}
+              transition={{ type: 'spring', stiffness: 130, damping: 18 }}
+              r="14"
+              fill={quadrant.color}
+              opacity="0.22"
+            />
+            <motion.circle
+              animate={{ cx: dotX, cy: dotY }}
+              transition={{ type: 'spring', stiffness: 130, damping: 18 }}
+              r="6.5"
+              fill={quadrant.color}
+              stroke="#FFFFFF"
+              strokeWidth="2"
+            />
+          </svg>
+        </div>
+
+        {/* Right: Sliders + Dynamic Asset Allocation Bars */}
+        <div className="lg:col-span-6 space-y-3">
+          <div className="rounded-xl p-3 space-y-2.5" style={{ background: 'var(--bg-subtle)' }}>
+            <div>
+              <div className="flex justify-between text-xs mb-1">
+                <span className="font-semibold">经济增长动能（ISM / 就业 / GDP）</span>
+                <span className="font-mono-num font-bold" style={{ color: growth >= 0 ? 'var(--bull)' : 'var(--bear)' }}>
+                  {growth >= 0 ? `+${growth.toFixed(1)}` : growth.toFixed(1)}
+                </span>
+              </div>
+              <input
+                type="range"
+                min={-10}
+                max={10}
+                step={0.5}
+                value={growth}
+                onChange={(e) => setGrowth(parseFloat(e.target.value))}
+                className="apex-slider"
+              />
+            </div>
+
+            <div>
+              <div className="flex justify-between text-xs mb-1">
+                <span className="font-semibold">通胀黏性压力（油价 / PCE / 关税）</span>
+                <span className="font-mono-num font-bold" style={{ color: inflation >= 0 ? 'var(--warn)' : 'var(--info)' }}>
+                  {inflation >= 0 ? `+${inflation.toFixed(1)}` : inflation.toFixed(1)}
+                </span>
+              </div>
+              <input
+                type="range"
+                min={-10}
+                max={10}
+                step={0.5}
+                value={inflation}
+                onChange={(e) => setInflation(parseFloat(e.target.value))}
+                className="apex-slider"
+              />
+            </div>
+          </div>
+
+          <div
+            className="rounded-xl p-3 text-xs leading-relaxed"
+            style={{ background: 'var(--bg-subtle)', border: `1.5px solid ${quadrant.color}` }}
+          >
+            <div className="font-bold mb-0.5" style={{ color: quadrant.color }}>
+              {quadrant.title}
+            </div>
+            <div>{quadrant.alert}</div>
+          </div>
+
+          <div className="rounded-xl p-3 space-y-2" style={{ background: 'var(--bg-subtle)' }}>
+            <div className="text-[11px] font-bold" style={{ color: 'var(--ink-navy)' }}>
+              买方大类资产参考配比（股 · 债 · 金 · 油 · 现金）
+            </div>
+            {quadrant.weights.map((w) => (
+              <div key={w.name}>
+                <div className="flex justify-between text-[11px] mb-0.5">
+                  <span className="font-medium">{w.name}</span>
+                  <span className="font-mono-num font-bold">{w.pct}%</span>
+                </div>
+                <div className="h-1.5 rounded-full overflow-hidden bg-slate-400/20">
+                  <motion.div
+                    animate={{ width: `${w.pct}%` }}
+                    transition={{ type: 'spring', stiffness: 140, damping: 20 }}
+                    className="h-full rounded-full"
+                    style={{ background: w.color }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export const LessonSandboxDispatcher: React.FC<{
   lessonId: string
   fallbackConcept?: Chart4Concept
@@ -1000,6 +1261,7 @@ export const LessonSandboxDispatcher: React.FC<{
   if (lessonId === 'L02') return <DurationLab />
   if (lessonId === 'L03') return <DxySeesawLab />
   if (lessonId === 'L04') return <FedExpectationLab />
+  if (lessonId === 'L05') return <MerrillClockLab />
   if (['L21', 'L22', 'L23', 'L24', 'L25'].includes(lessonId)) return <OptionPayoffLab />
   if (['L31', 'L32', 'L33', 'L34', 'L35'].includes(lessonId)) return <QuantMechanismLab lessonId={lessonId} />
   if (fallbackConcept) return <GenericConceptCompare concept={fallbackConcept} />
