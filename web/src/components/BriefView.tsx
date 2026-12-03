@@ -60,9 +60,16 @@ export const BriefView: React.FC<BriefViewProps> = ({ brief }) => {
         />
         <div className="relative z-10">
           <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] tracking-widest uppercase text-[#E6CFA0] mb-3">
-            <span className="font-mono-num">
-              SYDNEY {brief.meta.local_date} · US SESSION {brief.meta.us_date}
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-mono-num">
+                SYDNEY {brief.meta.local_date} · US SESSION {brief.meta.us_date}
+              </span>
+              {brief.open_forecast && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#E0B45A]/20 border border-[#E0B45A]/45 px-2 py-0.5 text-[10px] font-bold tracking-normal text-[#F6DFA8]">
+                  含今夜开盘推演
+                </span>
+              )}
+            </div>
             <div className="flex items-center gap-2 no-print">
               <div className="inline-flex rounded-full bg-white/10 p-0.5 backdrop-blur-sm">
                 <button
@@ -176,7 +183,7 @@ export const BriefView: React.FC<BriefViewProps> = ({ brief }) => {
               >
                 OPEN
               </span>
-              <h2 className="text-base sm:text-lg font-bold m-0 truncate" style={{ color: 'var(--ink-navy)' }}>
+              <h2 className="text-base sm:text-lg font-bold m-0 leading-snug" style={{ color: 'var(--ink-navy)' }}>
                 今夜美股开盘走势推演（盘前新闻 × 期指 × 三剧本）
               </h2>
             </div>

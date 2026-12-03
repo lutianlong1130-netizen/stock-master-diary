@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "current_lesson_index": 5,
+  "current_lesson_index": 6,
   "completed_lessons": [
     {
       "id": "L01",
@@ -26,6 +26,11 @@
       "id": "L05",
       "date": "2026-12-03",
       "title": "升级版美林时钟：再通胀、滞胀与软着陆下的股债金油大类配比"
+    },
+    {
+      "id": "L06",
+      "date": "2026-12-03",
+      "title": "RRG 相对旋转图四象限：如何精准捕捉板块轮动拐点"
     }
   ],
   "modules": [

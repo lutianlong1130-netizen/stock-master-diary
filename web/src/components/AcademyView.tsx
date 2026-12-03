@@ -11,6 +11,7 @@ import {
 } from 'lucide-react'
 import { BriefData, Chart4Concept, CurriculumData, DailyLesson } from '../types'
 import { QUANT_LESSONS } from '../data/quantLessons'
+import { ARCHIVED_LESSONS } from '../data/archivedLessons'
 import { GlossaryText } from './GlossaryText'
 import {
   GenericConceptCompare,
@@ -45,6 +46,16 @@ export const AcademyView: React.FC<AcademyViewProps> = ({
 
   const unlockedMap = useMemo(() => {
     const map = new Map<string, UnlockedLessonRecord>()
+    for (const [lid, entry] of Object.entries(ARCHIVED_LESSONS)) {
+      map.set(lid, {
+        id: lid,
+        badge: entry.badge,
+        dateLabel: entry.dateLabel,
+        lesson: entry.lesson,
+        conceptCompare: entry.conceptCompare,
+        showConceptCompare: true,
+      })
+    }
     for (const b of briefs) {
       if (b.daily_lesson?.lesson_id) {
         const lid = b.daily_lesson.lesson_id
@@ -54,7 +65,7 @@ export const AcademyView: React.FC<AcademyViewProps> = ({
           dateLabel: b.meta.us_date,
           lesson: b.daily_lesson,
           conceptCompare: b.chart4_concept,
-          showConceptCompare: ['L01', 'L02', 'L03', 'L04', 'L05'].includes(lid),
+          showConceptCompare: ['L01', 'L02', 'L03', 'L04', 'L05', 'L06'].includes(lid),
         })
       }
     }

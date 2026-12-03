@@ -1253,6 +1253,258 @@ export const MerrillClockLab: React.FC = () => {
   )
 }
 
+/* ============================================================
+   LAB 06: RRG Four-Quadrant Rotation Radar (L06)
+   ============================================================ */
+export const RrgRotationLab: React.FC = () => {
+  const [rsRatio, setRsRatio] = useState(100.8)
+  const [rsMomentum, setRsMomentum] = useState(103.1)
+  const [prevRatio, setPrevRatio] = useState(99.4)
+  const [prevMomentum, setPrevMomentum] = useState(102.2)
+  const [presetName, setPresetName] = useState('医疗防御 (XLV/XLU) · 刚跃入领先')
+
+  const isRight = rsRatio >= 100
+  const isTop = rsMomentum >= 100
+
+  const quadrant = isRight && isTop
+    ? {
+        name: '领先象限（Leading）',
+        color: 'var(--bull)',
+        bg: 'var(--bull-soft)',
+        action: '顺势持有 / 沿趋势加仓',
+        msg: 'RS-Ratio ≥ 100 且 RS-Momentum ≥ 100：中期跑赢大盘且短期动量仍在加速！当前属于主升浪核心主线（如今日电网 PWR、黄金与新晋医疗 XLV）。',
+      }
+    : isRight && !isTop
+      ? {
+          name: '走弱象限（Weakening）',
+          color: 'var(--warn)',
+          bg: 'var(--warn-soft)',
+          action: '禁止追高 / 收紧移动止盈',
+          msg: '虽然中期仍跑赢大盘（>100），但纵轴加速度已率先跌破 100！买方老手此时开始分批锁利，防备顺时针滑向落后区（如今日芯片 NVDA/MU 与软件 CRM）。',
+        }
+      : !isRight && !isTop
+        ? {
+            name: '落后象限（Lagging）',
+            color: 'var(--bear)',
+            bg: 'var(--bear-soft)',
+            action: '空仓规避 / 或作对冲空头端',
+            msg: '中期趋势与短期动量双双弱于大盘（双 <100）：切忌主观猜测“跌多了就抄底”，耐心等纵轴 RS-Momentum 先拐头突破 100（如今日 BTC/MSTR）。',
+          }
+        : {
+            name: '改善象限（Improving）',
+            color: 'var(--info)',
+            bg: 'var(--info-soft)',
+            action: '买方最爱：左侧试探埋伏拐点',
+            msg: '虽然累计走势还在 100 左侧，但动量加速度已率先翻越 100 向上！这是资金悄悄回流建仓的早期脚印，即将顺时针冲入领先象限。',
+          }
+
+  const clampX = (v: number) => 24 + ((Math.min(110, Math.max(90, v)) - 90) / 20) * 272
+  const clampY = (v: number) => 216 - ((Math.min(110, Math.max(90, v)) - 90) / 20) * 192
+
+  const curX = clampX(rsRatio)
+  const curY = clampY(rsMomentum)
+  const pX = clampX(prevRatio)
+  const pY = clampY(prevMomentum)
+
+  const presets = [
+    {
+      label: '医疗 XLV (跃入领先)',
+      cur: [100.8, 103.1],
+      prev: [99.4, 102.2],
+      name: '医疗防御 (XLV/XLU) · 刚跃入领先',
+    },
+    {
+      label: '电网 PWR (主升领涨)',
+      cur: [106.1, 106.8],
+      prev: [105.6, 107.2],
+      name: 'AI 电力电网 (PWR/BE) · 主升领涨',
+    },
+    {
+      label: '芯片 NVDA (高位走弱)',
+      cur: [105.1, 99.4],
+      prev: [106.2, 101.8],
+      name: 'AI 芯片存储 (NVDA/MU) · 高位走弱',
+    },
+    {
+      label: '加密 MSTR (深陷落后)',
+      cur: [92.6, 95.8],
+      prev: [95.4, 99.2],
+      name: '加密概念 (MSTR/COIN) · 破位落后',
+    },
+  ]
+
+  return (
+    <div className="editorial-card rounded-2xl p-4 sm:p-5 space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span className="rounded-md px-2 py-0.5 text-[10px] font-bold uppercase" style={{ background: 'var(--gold-soft)', color: 'var(--gold)' }}>
+            Interactive Lab · L06（今日课程专属沙盘）
+          </span>
+          <h4 className="text-sm sm:text-base font-bold mt-1 mb-0" style={{ color: 'var(--ink-navy)' }}>
+            RRG 相对旋转图四象限：拖动「相对强弱 × 加速度」捕捉顺时针轮动拐点
+          </h4>
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          {presets.map((p) => (
+            <button
+              key={p.label}
+              onClick={() => {
+                setRsRatio(p.cur[0])
+                setRsMomentum(p.cur[1])
+                setPrevRatio(p.prev[0])
+                setPrevMomentum(p.prev[1])
+                setPresetName(p.name)
+              }}
+              className="rounded-lg px-2 py-1 text-[11px] font-semibold cursor-pointer transition"
+              style={{
+                background: presetName === p.name ? 'var(--gold-soft)' : 'var(--bg-subtle)',
+                color: presetName === p.name ? 'var(--gold)' : 'var(--ink-muted)',
+              }}
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+        {/* Left: Interactive SVG RRG Radar */}
+        <div className="lg:col-span-6 rounded-2xl p-3" style={{ background: 'var(--bg-subtle)' }}>
+          <svg viewBox="0 0 320 240" className="w-full h-auto">
+            {/* Quadrant Tints */}
+            <rect x="24" y="24" width="136" height="96" fill="rgba(26,115,232,0.08)" rx="6" />
+            <rect x="160" y="24" width="136" height="96" fill="rgba(16,185,129,0.09)" rx="6" />
+            <rect x="24" y="120" width="136" height="96" fill="rgba(244,63,94,0.08)" rx="6" />
+            <rect x="160" y="120" width="136" height="96" fill="rgba(245,158,11,0.08)" rx="6" />
+
+            {/* Crosshairs at (100, 100) */}
+            <line x1="160" y1="24" x2="160" y2="216" stroke="var(--surface-border-strong)" strokeWidth="1.2" strokeDasharray="4,4" />
+            <line x1="24" y1="120" x2="296" y2="120" stroke="var(--surface-border-strong)" strokeWidth="1.2" strokeDasharray="4,4" />
+
+            {/* Clockwise Hint Ring */}
+            <circle cx="160" cy="120" r="56" fill="none" stroke="var(--surface-border-strong)" strokeWidth="1" strokeDasharray="2,4" opacity="0.6" />
+            <text x="160" y="59" textAnchor="middle" fontSize="9" fill="var(--ink-muted)" opacity="0.8">
+              顺时针轮动 ↻
+            </text>
+
+            {/* Quadrant Labels */}
+            <text x="32" y="38" fontSize="10" fontWeight="700" fill="var(--info)">改善 Improving</text>
+            <text x="288" y="38" textAnchor="end" fontSize="10" fontWeight="700" fill="var(--bull)">领先 Leading</text>
+            <text x="32" y="208" fontSize="10" fontWeight="700" fill="var(--bear)">落后 Lagging</text>
+            <text x="288" y="208" textAnchor="end" fontSize="10" fontWeight="700" fill="var(--warn)">走弱 Weakening</text>
+
+            {/* Axis captions */}
+            <text x="160" y="233" textAnchor="middle" fontSize="9" fill="var(--ink-muted)">
+              横轴 RS-Ratio（中期强弱 · 中心 100）
+            </text>
+
+            {/* Tail Line (prev -> current) */}
+            <motion.line
+              animate={{ x1: pX, y1: pY, x2: curX, y2: curY }}
+              transition={{ type: 'spring', stiffness: 130, damping: 18 }}
+              stroke={quadrant.color}
+              strokeWidth="2.5"
+              strokeDasharray="4,3"
+              strokeLinecap="round"
+            />
+            <motion.circle
+              animate={{ cx: pX, cy: pY }}
+              transition={{ type: 'spring', stiffness: 130, damping: 18 }}
+              r="3.8"
+              fill="var(--bg-elevated)"
+              stroke={quadrant.color}
+              strokeWidth="1.8"
+            />
+            <motion.circle
+              animate={{ cx: curX, cy: curY }}
+              transition={{ type: 'spring', stiffness: 130, damping: 18 }}
+              r="14"
+              fill={quadrant.color}
+              opacity="0.2"
+            />
+            <motion.circle
+              animate={{ cx: curX, cy: curY }}
+              transition={{ type: 'spring', stiffness: 130, damping: 18 }}
+              r="6.5"
+              fill={quadrant.color}
+              stroke="#FFFFFF"
+              strokeWidth="2"
+            />
+          </svg>
+        </div>
+
+        {/* Right: Controls + Quadrant Action Card */}
+        <div className="lg:col-span-6 space-y-3">
+          <div className="rounded-xl p-3 space-y-2.5" style={{ background: 'var(--bg-subtle)' }}>
+            <div>
+              <div className="flex justify-between text-xs mb-1">
+                <span className="font-semibold">横轴 RS-Ratio（中期相对强弱）</span>
+                <span className="font-mono-num font-bold" style={{ color: isRight ? 'var(--bull)' : 'var(--bear)' }}>
+                  {rsRatio.toFixed(1)}
+                </span>
+              </div>
+              <input
+                type="range"
+                min={90}
+                max={110}
+                step={0.1}
+                value={rsRatio}
+                onChange={(e) => {
+                  setPresetName('自定义轨迹')
+                  setRsRatio(parseFloat(e.target.value))
+                }}
+                className="apex-slider"
+              />
+            </div>
+
+            <div>
+              <div className="flex justify-between text-xs mb-1">
+                <span className="font-semibold">纵轴 RS-Momentum（短期动量加速度）</span>
+                <span className="font-mono-num font-bold" style={{ color: isTop ? 'var(--bull)' : 'var(--bear)' }}>
+                  {rsMomentum.toFixed(1)}
+                </span>
+              </div>
+              <input
+                type="range"
+                min={90}
+                max={110}
+                step={0.1}
+                value={rsMomentum}
+                onChange={(e) => {
+                  setPresetName('自定义轨迹')
+                  setRsMomentum(parseFloat(e.target.value))
+                }}
+                className="apex-slider"
+              />
+            </div>
+          </div>
+
+          <div
+            className="rounded-xl p-3.5 space-y-1.5 text-xs leading-relaxed"
+            style={{ background: quadrant.bg, border: `1.5px solid ${quadrant.color}` }}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-bold text-sm" style={{ color: quadrant.color }}>
+                {quadrant.name}
+              </span>
+              <span
+                className="rounded-full px-2.5 py-0.5 text-[10px] font-bold"
+                style={{ background: 'var(--bg-elevated)', color: quadrant.color }}
+              >
+                策略：{quadrant.action}
+              </span>
+            </div>
+            <div className="text-[11px] font-semibold" style={{ color: 'var(--ink-navy)' }}>
+              当前映射：{presetName}
+            </div>
+            <p className="m-0 text-xs">{quadrant.msg}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export const LessonSandboxDispatcher: React.FC<{
   lessonId: string
   fallbackConcept?: Chart4Concept
@@ -1262,6 +1514,7 @@ export const LessonSandboxDispatcher: React.FC<{
   if (lessonId === 'L03') return <DxySeesawLab />
   if (lessonId === 'L04') return <FedExpectationLab />
   if (lessonId === 'L05') return <MerrillClockLab />
+  if (lessonId === 'L06') return <RrgRotationLab />
   if (['L21', 'L22', 'L23', 'L24', 'L25'].includes(lessonId)) return <OptionPayoffLab />
   if (['L31', 'L32', 'L33', 'L34', 'L35'].includes(lessonId)) return <QuantMechanismLab lessonId={lessonId} />
   if (fallbackConcept) return <GenericConceptCompare concept={fallbackConcept} />
