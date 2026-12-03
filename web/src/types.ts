@@ -126,11 +126,53 @@ export interface DailyLesson {
   quiz_hint: string
 }
 
+export interface OpenForecastFuture {
+  name: string
+  value: string
+  change: string
+  cls: 'pos' | 'neg' | 'warn' | string
+}
+
+export interface OpenForecastDriver {
+  title: string
+  impact: 'bull' | 'bear' | 'neutral' | string
+  detail: string
+}
+
+export interface OpenForecastScenario {
+  label: string
+  tone: 'base' | 'bull' | 'bear' | string
+  probability: string
+  path: string
+  watch_trigger: string
+}
+
+export interface OpenForecastWatch {
+  ticker: string
+  bias: 'bull' | 'bear' | 'watch' | string
+  catalyst: string
+  key_level: string
+}
+
+export interface OpenForecast {
+  session_label: string
+  headline_bias: string
+  bias_tone: 'bull' | 'bear' | 'neutral' | string
+  confidence: string
+  summary: string
+  futures_snapshot: OpenForecastFuture[]
+  news_drivers: OpenForecastDriver[]
+  scenarios: OpenForecastScenario[]
+  open_watchlist: OpenForecastWatch[]
+  risk_note: string
+}
+
 export interface BriefData {
   meta: BriefMeta
   us_trading_day_label: string
   regime_short: string
   executive_verdict: VerdictItem[]
+  open_forecast?: OpenForecast
   chart1_equities: EquityBarItem[]
   chart1_macros: MacroCardItem[]
   cross_asset_table: CrossAssetRow[]

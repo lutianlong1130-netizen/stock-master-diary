@@ -38,6 +38,18 @@ def main():
     engine_dir = base_dir / "engine"
     web_dir = base_dir / "web"
 
+    if args.push:
+        # Sync any remote GitHub Actions quant commits before bundling & building so push won't reject
+        pull_env = os.environ.copy()
+        pull_env.update({"GIT_TERMINAL_PROMPT": "0", "GCM_INTERACTIVE": "never"})
+        pull_res = subprocess.run(
+            ["git", "pull", "--rebase", "--autostash", "origin", "main"],
+            cwd=base_dir,
+            env=pull_env,
+        )
+        if pull_res.returncode != 0:
+            print("[warn] git pull --rebase failed or offline; continuing with local state.")
+
     if not args.skip_quant:
         quant_res = subprocess.run([sys.executable, str(engine_dir / "quant_engine.py")], cwd=base_dir)
         if quant_res.returncode != 0:

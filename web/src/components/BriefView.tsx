@@ -7,12 +7,15 @@ import {
   ArrowUpRight,
   CalendarClock,
   ChevronDown,
+  Compass,
   Flame,
   Printer,
   Scale,
   ShieldAlert,
   Sparkles,
+  Target,
   TrendingUp,
+  Zap,
 } from 'lucide-react'
 import { BriefData } from '../types'
 import { AnimatedNumber } from './AnimatedNumber'
@@ -154,6 +157,249 @@ export const BriefView: React.FC<BriefViewProps> = ({ brief }) => {
           ))}
         </div>
       </section>
+
+      {/* Pre-Market News & US Open Forecast (when available) */}
+      {brief.open_forecast && (
+        <motion.section
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35 }}
+          className="editorial-card rounded-2xl p-4 sm:p-5 space-y-4"
+          style={{ borderColor: 'var(--gold-border)' }}
+        >
+          {/* Header */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <span
+                className="font-serif-editorial text-xs font-bold px-2 py-0.5 rounded-md shrink-0"
+                style={{ background: 'var(--gold)', color: '#0F243E' }}
+              >
+                OPEN
+              </span>
+              <h2 className="text-base sm:text-lg font-bold m-0 truncate" style={{ color: 'var(--ink-navy)' }}>
+                今夜美股开盘走势推演（盘前新闻 × 期指 × 三剧本）
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <span
+                className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold"
+                style={{
+                  background:
+                    brief.open_forecast.bias_tone === 'bull'
+                      ? 'var(--bull-soft)'
+                      : brief.open_forecast.bias_tone === 'bear'
+                        ? 'var(--bear-soft)'
+                        : 'var(--gold-soft)',
+                  color:
+                    brief.open_forecast.bias_tone === 'bull'
+                      ? 'var(--bull)'
+                      : brief.open_forecast.bias_tone === 'bear'
+                        ? 'var(--bear)'
+                        : 'var(--gold)',
+                }}
+              >
+                <Compass className="w-3.5 h-3.5" />
+                {brief.open_forecast.headline_bias}
+              </span>
+              <span
+                className="font-mono-num rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+                style={{ background: 'var(--bg-subtle)', color: 'var(--ink-muted)' }}
+              >
+                置信度：{brief.open_forecast.confidence}
+              </span>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]" style={{ color: 'var(--ink-muted)' }}>
+            <span>{brief.open_forecast.session_label}</span>
+          </div>
+
+          {/* Forecast Executive Summary */}
+          <div
+            className="rounded-xl p-3.5 text-xs sm:text-[13px] leading-relaxed"
+            style={{ background: 'var(--gold-soft)', border: '1px solid var(--gold-border)' }}
+          >
+            <GlossaryText text={brief.open_forecast.summary} />
+          </div>
+
+          {/* Futures & Pre-Market Snapshot */}
+          {brief.open_forecast.futures_snapshot.length > 0 && (
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              {brief.open_forecast.futures_snapshot.map((f) => {
+                const color =
+                  f.cls === 'pos'
+                    ? 'var(--bull)'
+                    : f.cls === 'neg'
+                      ? 'var(--bear)'
+                      : 'var(--warn)'
+                return (
+                  <div
+                    key={f.name}
+                    className="rounded-xl p-3 min-w-0"
+                    style={{ background: 'var(--bg-subtle)', border: '1px solid var(--surface-border)' }}
+                  >
+                    <div className="text-[11px] font-medium truncate" style={{ color: 'var(--ink-muted)' }}>
+                      {f.name}
+                    </div>
+                    <div className="font-mono-num text-sm sm:text-base font-bold mt-0.5 truncate" style={{ color: 'var(--ink-navy)' }}>
+                      {f.value}
+                    </div>
+                    <div className="font-mono-num text-[11px] font-semibold mt-0.5 truncate" style={{ color }}>
+                      {f.change}
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          )}
+
+          {/* Pre-Market Breaking News Drivers */}
+          {brief.open_forecast.news_drivers.length > 0 && (
+            <div className="space-y-2">
+              <div className="flex items-center gap-1.5 text-xs font-bold" style={{ color: 'var(--ink-navy)' }}>
+                <Zap className="w-3.5 h-3.5" style={{ color: 'var(--gold)' }} />
+                <span>盘前最新新闻催化与开盘定价权重</span>
+              </div>
+              <div className="space-y-2">
+                {brief.open_forecast.news_drivers.map((drv) => {
+                  const isBull = drv.impact === 'bull'
+                  const isBear = drv.impact === 'bear'
+                  return (
+                    <div
+                      key={drv.title}
+                      className="rounded-xl p-3 flex flex-col sm:flex-row sm:items-start gap-2"
+                      style={{ background: 'var(--bg-subtle)' }}
+                    >
+                      <span
+                        className="shrink-0 self-start rounded-md px-2 py-0.5 text-[10px] font-bold"
+                        style={{
+                          background: isBull ? 'var(--bull-soft)' : isBear ? 'var(--bear-soft)' : 'var(--info-soft)',
+                          color: isBull ? 'var(--bull)' : isBear ? 'var(--bear)' : 'var(--info)',
+                        }}
+                      >
+                        {isBull ? '▲ 利多' : isBear ? '▼ 利空' : '● 中性/分化'}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <div className="text-xs font-bold mb-0.5" style={{ color: 'var(--ink-navy)' }}>
+                          <GlossaryText text={drv.title} />
+                        </div>
+                        <p className="text-[11.5px] leading-relaxed m-0" style={{ color: 'var(--ink-muted)' }}>
+                          <GlossaryText text={drv.detail} />
+                        </p>
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* 3 Opening Scenarios */}
+          {brief.open_forecast.scenarios.length > 0 && (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              {brief.open_forecast.scenarios.map((sc) => {
+                const accent =
+                  sc.tone === 'bull'
+                    ? 'var(--bull)'
+                    : sc.tone === 'bear'
+                      ? 'var(--bear)'
+                      : 'var(--gold)'
+                const bg =
+                  sc.tone === 'bull'
+                    ? 'var(--bull-soft)'
+                    : sc.tone === 'bear'
+                      ? 'var(--bear-soft)'
+                      : 'var(--bg-subtle)'
+                return (
+                  <div
+                    key={sc.label}
+                    className="rounded-xl p-3.5 space-y-2"
+                    style={{ background: bg, border: '1px solid var(--surface-border)' }}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-bold" style={{ color: accent }}>
+                        {sc.label}
+                      </span>
+                      <span
+                        className="font-mono-num rounded-full px-2 py-0.5 text-[10px] font-bold"
+                        style={{ background: 'var(--bg-elevated)', color: accent }}
+                      >
+                        {sc.probability}
+                      </span>
+                    </div>
+                    <p className="text-[11.5px] leading-relaxed m-0" style={{ color: 'var(--ink)' }}>
+                      <GlossaryText text={sc.path} />
+                    </p>
+                    <div className="pt-1.5 border-t text-[11px]" style={{ borderColor: 'var(--surface-border)', color: 'var(--ink-muted)' }}>
+                      <strong style={{ color: 'var(--ink-navy)' }}>观察/证伪位：</strong>
+                      <GlossaryText text={sc.watch_trigger} />
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          )}
+
+          {/* Pre-Market Watchlist */}
+          {brief.open_forecast.open_watchlist.length > 0 && (
+            <div className="space-y-2">
+              <div className="flex items-center gap-1.5 text-xs font-bold" style={{ color: 'var(--ink-navy)' }}>
+                <Target className="w-3.5 h-3.5" style={{ color: 'var(--gold)' }} />
+                <span>今夜开盘重点观察标的与关键点位</span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {brief.open_forecast.open_watchlist.map((w) => {
+                  const isBull = w.bias === 'bull'
+                  const isBear = w.bias === 'bear'
+                  return (
+                    <div
+                      key={w.ticker}
+                      className="rounded-xl p-3 flex flex-col gap-1"
+                      style={{ background: 'var(--bg-subtle)' }}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono-num text-xs font-bold" style={{ color: 'var(--ink-navy)' }}>
+                          {w.ticker}
+                        </span>
+                        <span
+                          className="rounded-md px-1.5 py-0.5 text-[10px] font-bold"
+                          style={{
+                            background: isBull ? 'var(--bull-soft)' : isBear ? 'var(--bear-soft)' : 'var(--gold-soft)',
+                            color: isBull ? 'var(--bull)' : isBear ? 'var(--bear)' : 'var(--gold)',
+                          }}
+                        >
+                          {isBull ? '偏强观察' : isBear ? '承压观察' : '多空分歧'}
+                        </span>
+                      </div>
+                      <div className="text-[11.5px] leading-relaxed" style={{ color: 'var(--ink-muted)' }}>
+                        <GlossaryText text={w.catalyst} />
+                      </div>
+                      <div className="font-mono-num text-[11px] font-semibold" style={{ color: 'var(--ink)' }}>
+                        关键位：{w.key_level}
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* Risk / Whipsaw Note */}
+          {brief.open_forecast.risk_note && (
+            <div
+              className="rounded-xl p-3 text-[11.5px] flex items-start gap-2"
+              style={{ background: 'var(--bg-subtle)', color: 'var(--ink-muted)' }}
+            >
+              <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5" style={{ color: 'var(--warn)' }} />
+              <div>
+                <strong style={{ color: 'var(--ink-navy)' }}>开盘防脉冲风控提示：</strong>
+                <GlossaryText text={brief.open_forecast.risk_note} />
+              </div>
+            </div>
+          )}
+        </motion.section>
+      )}
 
       {/* Cross-Asset Dashboard */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-4">

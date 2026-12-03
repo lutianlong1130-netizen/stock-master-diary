@@ -427,6 +427,53 @@ def render_html(data: dict, charts: dict) -> str:
     ws = data.get("wall_street", {})
     catalysts = data.get("catalysts", [])
     lesson = data.get("daily_lesson", {})
+    forecast = data.get("open_forecast")
+
+    forecast_html = ""
+    if isinstance(forecast, dict) and forecast:
+        f_futures = "".join(
+            f'<div style="background:{IVORY};border:1px solid {BORDER};border-radius:6px;padding:6px 8px;">'
+            f'<div style="font-size:7.6pt;color:{MUTED};">{esc(x.get("name"))}</div>'
+            f'<div style="font-weight:700;font-size:9.2pt;color:{NAVY};">{esc(x.get("value"))}</div>'
+            f'<div class="{esc(x.get("cls", ""))}" style="font-size:8pt;font-weight:700;">{esc(x.get("change"))}</div>'
+            f'</div>'
+            for x in forecast.get("futures_snapshot", [])
+        )
+        f_drivers = "".join(
+            f'<li style="margin-bottom:3px;"><strong>[{esc("利多" if d.get("impact") == "bull" else ("利空" if d.get("impact") == "bear" else "中性"))}] {esc(d.get("title"))}</strong>：{esc(d.get("detail"))}</li>'
+            for d in forecast.get("news_drivers", [])
+        )
+        f_scenarios = "".join(
+            f'<div style="background:{IVORY};border:1px solid {BORDER};border-radius:6px;padding:7px 9px;font-size:8.2pt;">'
+            f'<div style="font-weight:700;color:{NAVY};margin-bottom:3px;">{esc(s.get("label"))}（{esc(s.get("probability"))}）</div>'
+            f'<div style="margin-bottom:3px;">{esc(s.get("path"))}</div>'
+            f'<div style="color:{MUTED};font-size:7.8pt;"><strong>触发/证伪：</strong>{esc(s.get("watch_trigger"))}</div>'
+            f'</div>'
+            for s in forecast.get("scenarios", [])
+        )
+        f_watch = "".join(
+            f'<tr><td><strong>{esc(w.get("ticker"))}</strong></td>'
+            f'<td style="font-weight:700;">{esc("偏强" if w.get("bias") == "bull" else ("承压" if w.get("bias") == "bear" else "分歧"))}</td>'
+            f'<td>{esc(w.get("catalyst"))}</td>'
+            f'<td class="num">{esc(w.get("key_level"))}</td></tr>'
+            for w in forecast.get("open_watchlist", [])
+        )
+        forecast_html = f'''
+  <div class="avoid-break" style="margin-top:8px;margin-bottom:10px;">
+    <div class="sec-title">
+      <span class="sec-num" style="background:{GOLD};color:{NAVY};">OPEN</span>
+      <h2>今夜美股开盘走势推演（{esc(forecast.get("session_label", "盘前前瞻"))}）</h2>
+      <span class="sec-en">{esc(forecast.get("headline_bias", ""))} · 置信度 {esc(forecast.get("confidence", ""))}</span>
+    </div>
+    <div style="background:{GOLD_SOFT};border:1px solid #DFC996;border-radius:7px;padding:8px 11px;font-size:8.7pt;margin-bottom:7px;">
+      {esc(forecast.get("summary", ""))}
+    </div>
+    {f'<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:7px;">{f_futures}</div>' if f_futures else ''}
+    {f'<div style="background:{WHITE};border:1px solid {BORDER};border-radius:7px;padding:7px 11px;font-size:8.4pt;margin-bottom:7px;"><strong>盘前新闻催化：</strong><ul style="margin:4px 0 0 0;padding-left:16px;">{f_drivers}</ul></div>' if f_drivers else ''}
+    {f'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:7px;">{f_scenarios}</div>' if f_scenarios else ''}
+    {f'<table style="margin-bottom:6px;"><thead><tr><th style="width:15%;">观察标的</th><th style="width:10%;">倾向</th><th>盘前核心催化</th><th style="width:20%;">关键点位</th></tr></thead><tbody>{f_watch}</tbody></table>' if f_watch else ''}
+    {f'<div style="font-size:8pt;color:{MUTED};"><strong>开盘风控提示：</strong>{esc(forecast.get("risk_note", ""))}</div>' if forecast.get("risk_note") else ''}
+  </div>'''
 
     verdict_html = "".join(
         f'<div class="verdict-item"><span class="v-num">0{i+1}</span>'
@@ -861,7 +908,7 @@ def render_html(data: dict, charts: dict) -> str:
     <span class="sec-en">Executive CIO Verdict</span>
   </div>
   <div class="verdict-grid">{verdict_html}</div>
-
+  {forecast_html}
   <div class="chart-wrap avoid-break">{charts["chart1"]}</div>
 
   <div class="avoid-break">
