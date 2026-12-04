@@ -1505,6 +1505,299 @@ export const RrgRotationLab: React.FC = () => {
   )
 }
 
+/* ============================================================
+   LAB 07: Market Breadth & Equal-Weight RSP Simulator (L07)
+   ============================================================ */
+export const MarketBreadthLab: React.FC = () => {
+  const [megaChg, setMegaChg] = useState(-2.6)
+  const [restChg, setRestChg] = useState(-0.4)
+  const [above200Pct, setAbove200Pct] = useState(58)
+  const [presetLabel, setPresetLabel] = useState('12/04 盘前（科技重挫但广度抗跌）')
+
+  // Top-7 Mega-Cap occupies ~33% of cap-weighted SPY vs ~1.4% of equal-weight RSP
+  const spyChg = megaChg * 0.33 + restChg * 0.67
+  const rspChg = megaChg * 0.014 + restChg * 0.986
+  const spread = rspChg - spyChg
+
+  // 25 tiles representing S&P 500 participation (first 7 = Mega-Cap weight cluster, rest 18 = 493 breadth)
+  const megaGreenCount = Math.round(Math.min(7, Math.max(0, 3.5 + megaChg * 1.1)))
+  const restGreenCount = Math.round(Math.min(18, Math.max(0, 9 + restChg * 3.2)))
+
+  const verdict =
+    spyChg > 0.3 && rspChg < -0.2
+      ? {
+          title: '⚠️ 权重虚拉陷阱（窄广度顶背离）',
+          color: 'var(--bear)',
+          bg: 'var(--bear-soft)',
+          msg: '少数科技巨头硬拉抬高了 SPY，但背后绝大多数普通股票已在下跌失血！这是经典的顶部掩护撤退信号，切忌盲目追高大盘。',
+        }
+      : spyChg < -0.5 && spread > 0.45
+        ? {
+            title: '🔄 权重承压 · 广度韧性轮动（如 12/04 盘前）',
+            color: 'var(--warn)',
+            bg: 'var(--warn-soft)',
+            msg: '虽然权重巨头（如 OpenAI 利空下的纳指）拖累市值指数，但等权 RSP 与小盘 RTY 明显跑赢，说明资金在换仓而非无差别逃离美股。',
+          }
+        : spyChg > 0.3 && rspChg > 0.3 && above200Pct >= 60
+          ? {
+              title: '🚀 健康广度扩散（真牛市主升）',
+              color: 'var(--bull)',
+              bg: 'var(--bull-soft)',
+              msg: '权重与等权携手上行、超 60% 个股站稳 200 日线：资金呈多点开花式流入，趋势延续性与容错率最高。',
+            }
+          : spyChg < -0.4 && rspChg < -0.4 && above200Pct < 45
+            ? {
+                title: '🛡️ 泥沙俱下共振（系统性风险）',
+                color: 'var(--bear)',
+                bg: 'var(--bear-soft)',
+                msg: '巨头与其余 493 只个股同步下挫且广度跌破 45% 警戒线，宏观流动性冲击主导盘面，优先提高短债 SHY 现金比例。',
+              }
+            : {
+                title: '⚖️ 结构均衡震荡（等待催化定方向）',
+                color: 'var(--info)',
+                bg: 'var(--info-soft)',
+                msg: '权重与普通个股分化幅度温和，市场正在消化数据预期差，重点观察 RSP 与 SPY 剪刀差会向哪一侧突破。',
+              }
+
+  const presets = [
+    {
+      label: '12/04 盘前剪刀差',
+      mega: -2.6,
+      rest: -0.4,
+      pct200: 58,
+      name: '12/04 盘前（科技重挫但广度抗跌）',
+    },
+    {
+      label: '12/02 广度轮动',
+      mega: -0.9,
+      rest: 0.5,
+      pct200: 62,
+      name: '12/02 实盘（SPY -0.03% vs RSP +0.47%）',
+    },
+    {
+      label: '权重虚拉陷阱',
+      mega: 2.8,
+      rest: -0.9,
+      pct200: 41,
+      name: '假牛市警示（少数巨头掩护 493 只出货）',
+    },
+    {
+      label: '全面牛市扩散',
+      mega: 1.4,
+      rest: 1.6,
+      pct200: 74,
+      name: '多点开花（RSP 同步跑赢）',
+    },
+  ]
+
+  return (
+    <div className="editorial-card rounded-2xl p-4 sm:p-5 space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span className="rounded-md px-2 py-0.5 text-[10px] font-bold uppercase" style={{ background: 'var(--gold-soft)', color: 'var(--gold)' }}>
+            Interactive Lab · L07（今日课程专属沙盘）
+          </span>
+          <h4 className="text-sm sm:text-base font-bold mt-1 mb-0" style={{ color: 'var(--ink-navy)' }}>
+            市场广度（Market Breadth）与等权标普（RSP）剪刀差模拟器
+          </h4>
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          {presets.map((p) => (
+            <button
+              key={p.label}
+              onClick={() => {
+                setMegaChg(p.mega)
+                setRestChg(p.rest)
+                setAbove200Pct(p.pct200)
+                setPresetLabel(p.name)
+              }}
+              className="rounded-lg px-2 py-1 text-[11px] font-semibold cursor-pointer transition"
+              style={{
+                background: presetLabel === p.name ? 'var(--gold-soft)' : 'var(--bg-subtle)',
+                color: presetLabel === p.name ? 'var(--gold)' : 'var(--ink-muted)',
+              }}
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+        {/* Left: Sliders */}
+        <div className="lg:col-span-6 space-y-3">
+          <div className="rounded-xl p-3 space-y-2.5" style={{ background: 'var(--bg-subtle)' }}>
+            <div>
+              <div className="flex justify-between text-xs mb-1">
+                <span className="font-semibold">前 7 大巨头涨跌幅（占 SPY 权重 ~33%）</span>
+                <span className="font-mono-num font-bold" style={{ color: megaChg >= 0 ? 'var(--bull)' : 'var(--bear)' }}>
+                  {megaChg >= 0 ? '+' : ''}{megaChg.toFixed(1)}%
+                </span>
+              </div>
+              <input
+                type="range"
+                min={-4.0}
+                max={4.0}
+                step={0.1}
+                value={megaChg}
+                onChange={(e) => {
+                  setPresetLabel('自定义盘面测试')
+                  setMegaChg(parseFloat(e.target.value))
+                }}
+                className="apex-slider"
+              />
+            </div>
+
+            <div>
+              <div className="flex justify-between text-xs mb-1">
+                <span className="font-semibold">其余 493 只标普成分股涨跌幅</span>
+                <span className="font-mono-num font-bold" style={{ color: restChg >= 0 ? 'var(--bull)' : 'var(--bear)' }}>
+                  {restChg >= 0 ? '+' : ''}{restChg.toFixed(1)}%
+                </span>
+              </div>
+              <input
+                type="range"
+                min={-3.0}
+                max={3.0}
+                step={0.1}
+                value={restChg}
+                onChange={(e) => {
+                  setPresetLabel('自定义盘面测试')
+                  setRestChg(parseFloat(e.target.value))
+                }}
+                className="apex-slider"
+              />
+            </div>
+
+            <div>
+              <div className="flex justify-between text-xs mb-1">
+                <span className="font-semibold">全市场站上 200 日均线股票占比</span>
+                <span className="font-mono-num font-bold" style={{ color: above200Pct >= 60 ? 'var(--bull)' : above200Pct >= 45 ? 'var(--warn)' : 'var(--bear)' }}>
+                  {above200Pct}%
+                </span>
+              </div>
+              <input
+                type="range"
+                min={20}
+                max={85}
+                step={1}
+                value={above200Pct}
+                onChange={(e) => {
+                  setPresetLabel('自定义盘面测试')
+                  setAbove200Pct(parseInt(e.target.value, 10))
+                }}
+                className="apex-slider"
+              />
+            </div>
+          </div>
+
+          <div
+            className="rounded-xl p-3.5 space-y-1.5 text-xs leading-relaxed"
+            style={{ background: verdict.bg, border: `1.5px solid ${verdict.color}` }}
+          >
+            <div className="font-bold text-sm" style={{ color: verdict.color }}>
+              {verdict.title}
+            </div>
+            <div className="text-[11px] font-semibold" style={{ color: 'var(--ink-navy)' }}>
+              当前情景：{presetLabel}
+            </div>
+            <p className="m-0 text-xs">{verdict.msg}</p>
+          </div>
+        </div>
+
+        {/* Right: SPY vs RSP Bars + 25-tile Breadth Matrix */}
+        <div className="lg:col-span-6 space-y-3">
+          <div className="rounded-2xl p-4 space-y-3" style={{ background: 'var(--bg-subtle)' }}>
+            <div className="flex items-center justify-between text-xs font-bold" style={{ color: 'var(--ink-navy)' }}>
+              <span>市值加权 SPY vs 等权标普 RSP 模拟表现</span>
+              <span
+                className="font-mono-num px-2 py-0.5 rounded-full text-[11px]"
+                style={{
+                  background: spread >= 0 ? 'var(--bull-soft)' : 'var(--bear-soft)',
+                  color: spread >= 0 ? 'var(--bull)' : 'var(--bear)',
+                }}
+              >
+                RSP − SPY 剪刀差: {spread >= 0 ? '+' : ''}{spread.toFixed(2)}%
+              </span>
+            </div>
+
+            {[
+              { name: 'SPY（市值加权 · 前7大占33%）', val: spyChg },
+              { name: 'RSP（等权标普 · 500家各占0.2%）', val: rspChg },
+            ].map((row) => {
+              const widthPct = Math.min(100, Math.max(8, Math.abs(row.val) * 26))
+              const pos = row.val >= 0
+              return (
+                <div key={row.name}>
+                  <div className="flex justify-between text-[11px] mb-1">
+                    <span className="font-semibold">{row.name}</span>
+                    <span className="font-mono-num font-bold" style={{ color: pos ? 'var(--bull)' : 'var(--bear)' }}>
+                      {pos ? '+' : ''}{row.val.toFixed(2)}%
+                    </span>
+                  </div>
+                  <div className="h-2.5 rounded-full overflow-hidden bg-slate-400/20">
+                    <motion.div
+                      animate={{ width: `${widthPct}%` }}
+                      transition={{ type: 'spring', stiffness: 140, damping: 20 }}
+                      className="h-full rounded-full"
+                      style={{ background: pos ? 'var(--bull)' : 'var(--bear)' }}
+                    />
+                  </div>
+                </div>
+              )
+            })}
+
+            {/* Breadth Tile Heatmap */}
+            <div className="pt-2 border-t" style={{ borderColor: 'var(--surface-border)' }}>
+              <div className="flex items-center justify-between text-[11px] mb-2" style={{ color: 'var(--ink-muted)' }}>
+                <span>盘面真实涨跌分布热力格（左 7 格 = 巨头 · 右 18 格 = 493 普通股）</span>
+                <span className="font-mono-num font-semibold" style={{ color: 'var(--ink-navy)' }}>
+                  {megaGreenCount + restGreenCount}/25 偏多
+                </span>
+              </div>
+              <div className="grid grid-cols-5 sm:grid-cols-9 gap-1.5">
+                {Array.from({ length: 7 }).map((_, idx) => {
+                  const up = idx < megaGreenCount
+                  return (
+                    <motion.div
+                      key={`m-${idx}`}
+                      animate={{ scale: up ? 1 : 0.94 }}
+                      className="h-6 rounded-md flex items-center justify-center text-[9px] font-bold text-white"
+                      style={{
+                        background: up ? 'var(--bull)' : 'var(--bear)',
+                        border: '1.5px solid var(--gold)',
+                      }}
+                      title="超级权重巨头"
+                    >
+                      M{idx + 1}
+                    </motion.div>
+                  )
+                })}
+                {Array.from({ length: 18 }).map((_, idx) => {
+                  const up = idx < restGreenCount
+                  return (
+                    <motion.div
+                      key={`r-${idx}`}
+                      animate={{ opacity: up ? 0.92 : 0.72 }}
+                      className="h-6 rounded-md flex items-center justify-center text-[9px] font-mono-num text-white"
+                      style={{
+                        background: up ? 'rgba(16,185,129,0.75)' : 'rgba(244,63,94,0.75)',
+                      }}
+                      title="普通成分股"
+                    >
+                      ·
+                    </motion.div>
+                  )
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export const LessonSandboxDispatcher: React.FC<{
   lessonId: string
   fallbackConcept?: Chart4Concept
@@ -1515,6 +1808,7 @@ export const LessonSandboxDispatcher: React.FC<{
   if (lessonId === 'L04') return <FedExpectationLab />
   if (lessonId === 'L05') return <MerrillClockLab />
   if (lessonId === 'L06') return <RrgRotationLab />
+  if (lessonId === 'L07') return <MarketBreadthLab />
   if (['L21', 'L22', 'L23', 'L24', 'L25'].includes(lessonId)) return <OptionPayoffLab />
   if (['L31', 'L32', 'L33', 'L34', 'L35'].includes(lessonId)) return <QuantMechanismLab lessonId={lessonId} />
   if (fallbackConcept) return <GenericConceptCompare concept={fallbackConcept} />

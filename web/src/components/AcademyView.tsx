@@ -65,7 +65,7 @@ export const AcademyView: React.FC<AcademyViewProps> = ({
           dateLabel: b.meta.us_date,
           lesson: b.daily_lesson,
           conceptCompare: b.chart4_concept,
-          showConceptCompare: ['L01', 'L02', 'L03', 'L04', 'L05', 'L06'].includes(lid),
+          showConceptCompare: ['L01', 'L02', 'L03', 'L04', 'L05', 'L06', 'L07'].includes(lid),
         })
       }
     }

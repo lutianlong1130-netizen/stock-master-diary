@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "current_lesson_index": 6,
+  "current_lesson_index": 7,
   "completed_lessons": [
     {
       "id": "L01",
@@ -31,6 +31,11 @@
       "id": "L06",
       "date": "2026-12-03",
       "title": "RRG 相对旋转图四象限：如何精准捕捉板块轮动拐点"
+    },
+    {
+      "id": "L07",
+      "date": "2026-12-04",
+      "title": "市场广度（Market Breadth）与等权标普（RSP）：识破权重虚拉"
     }
   ],
   "modules": [
